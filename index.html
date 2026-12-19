@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<title>Gud Vybes — Members Club</title>
+<meta name="description" content="Gud Vybes private members club. Join on your own phone, get verified, unlock member benefits."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg0:#060b08;--bg1:#0a120d;--surf:#0e1a13;--surf2:#12241a;
+  --line:#1c2f22;--line2:#27422f;
+  --ink:#ecf7ee;--muted:#9db4a4;--faint:#66806f;
+  --leaf:#2fbf5f;--leafdeep:#14532d;--lime:#a3e635;--teal:#2dd4bf;
+  --amber:#f5b02e;--red:#ff5d5d;--blue:#4cc3ff;--magenta:#f26bd8;--gold:#ffd166;
+  --ok:#3ddc84;--warn:#f5b02e;--danger:#ff5d5d;--info:#4cc3ff;
+  --grad:linear-gradient(120deg,#2fbf5f,#a3e635);
+  --grad3:linear-gradient(120deg,#14532d,#2fbf5f 45%,#a3e635);
+  --r:16px;--nav:64px;
+  --disp:"Space Grotesk",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;
+  --shadow:0 18px 50px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg0);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;overflow-x:hidden}
+::selection{background:rgba(163,230,53,.3)}
+a{color:var(--lime);text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit}
+h1,h2,h3,h4{font-family:var(--disp);line-height:1.15;margin:0}
+img{max-width:100%}
+:focus-visible{outline:2px solid var(--lime);outline-offset:2px;border-radius:6px}
+*{scrollbar-width:thin;scrollbar-color:#2fbf5f #0a120d}
+*::-webkit-scrollbar{width:10px;height:10px}
+*::-webkit-scrollbar-track{background:#0a120d}
+*::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#2fbf5f,#a3e635);border-radius:8px;border:2px solid #0a120d}
+*::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#a3e635,#2dd4bf)}
+
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.42;will-change:transform}
+.b1{width:60vw;height:60vw;left:-18vw;top:-22vw;background:radial-gradient(circle,#14532d,transparent 65%);animation:drift1 46s ease-in-out infinite alternate}
+.b2{width:44vw;height:44vw;right:-14vw;top:6vh;background:radial-gradient(circle,rgba(163,230,53,.5),transparent 65%);animation:drift2 38s ease-in-out infinite alternate}
+.b3{width:50vw;height:50vw;left:16vw;bottom:-28vw;background:radial-gradient(circle,rgba(45,212,191,.34),transparent 65%);animation:drift3 52s ease-in-out infinite alternate}
+.b4{width:30vw;height:30vw;right:8vw;bottom:-8vw;background:radial-gradient(circle,rgba(242,107,216,.2),transparent 65%);animation:drift2 60s ease-in-out infinite alternate-reverse}
+@keyframes drift1{to{transform:translate(9vw,7vh) scale(1.15)}}
+@keyframes drift2{to{transform:translate(-7vw,9vh) scale(.9)}}
+@keyframes drift3{to{transform:translate(6vw,-7vh) scale(1.12)}}
+.grain{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E")}
+#app{position:relative;z-index:3}
+
+header{position:fixed;top:0;left:0;right:0;height:var(--nav);z-index:60;background:rgba(6,11,8,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{max-width:1280px;margin:0 auto;height:100%;padding:0 20px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink)}
+.brand svg{width:34px;height:34px;animation:sway 7s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
+.brand b{font-family:var(--disp);font-size:21px;font-weight:700;letter-spacing:.4px;white-space:nowrap}
+.brand b i{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.navlinks{display:flex;gap:4px;margin-left:10px}
+.navlinks a{color:var(--muted);padding:8px 12px;border-radius:10px;font-weight:500;font-size:14px;position:relative;transition:.2s}
+.navlinks a:hover{color:var(--ink);background:rgba(163,230,53,.07)}
+.navlinks a.active{color:var(--lime)}
+.navlinks a.active::after{content:"";position:absolute;left:12px;right:12px;bottom:2px;height:2px;background:var(--grad);border-radius:2px}
+.navright{margin-left:auto;display:flex;align-items:center;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--line2);color:var(--muted);background:var(--surf);cursor:pointer;white-space:nowrap}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--faint)}
+.pill.live{color:var(--lime);border-color:rgba(163,230,53,.4)}
+.pill.live .dot{background:var(--lime);box-shadow:0 0 10px var(--lime);animation:pulse 2s infinite}
+.pill.off{color:var(--amber);border-color:rgba(245,176,46,.4)}
+.pill.off .dot{background:var(--amber);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.spin{width:15px;height:15px;border:2px solid var(--line2);border-top-color:var(--lime);border-radius:50%;animation:rot 1s linear infinite;display:inline-block;flex:none}
+@keyframes rot{to{transform:rotate(360deg)}}
+.burger{display:none;background:none;border:1px solid var(--line2);border-radius:10px;color:var(--ink);width:40px;height:40px;font-size:18px}
+.linkbtn{background:linear-gradient(120deg,#4cc3ff,#2dd4bf);color:#04121a;border:none;border-radius:11px;padding:9px 14px;font-weight:700;font-size:13.5px;display:inline-flex;align-items:center;gap:7px;box-shadow:0 6px 18px rgba(76,195,255,.28);white-space:nowrap}
+.linkbtn:hover{filter:brightness(1.08)}
+.linkbtn:active{transform:scale(.97)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:12px;padding:11px 18px;font-weight:600;font-size:14px;background:var(--grad);color:#06130a;transition:transform .15s,box-shadow .2s,filter .2s;box-shadow:0 6px 20px rgba(47,191,95,.25)}
+.btn:hover{filter:brightness(1.08);box-shadow:0 8px 26px rgba(163,230,53,.35);transform:translateY(-1px)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line2);box-shadow:none}
+.btn.ghost:hover{border-color:var(--lime);color:var(--lime);box-shadow:none}
+.btn.soft{background:var(--surf2);color:var(--ink);border:1px solid var(--line2);box-shadow:none}
+.btn.soft:hover{border-color:var(--leaf);color:var(--lime)}
+.btn.warn{background:linear-gradient(120deg,#f5b02e,#ffd166);color:#221600;box-shadow:0 6px 20px rgba(245,176,46,.25)}
+.btn.danger{background:linear-gradient(120deg,#ff5d5d,#f26bd8);color:#fff;box-shadow:0 6px 20px rgba(255,93,93,.25)}
+.btn.info{background:linear-gradient(120deg,#4cc3ff,#2dd4bf);color:#04121a;box-shadow:0 6px 20px rgba(76,195,255,.25)}
+.btn.sm{padding:7px 12px;font-size:13px;border-radius:9px}
+.btn.xs{padding:4px 9px;font-size:12px;border-radius:8px}
+.btn.block{width:100%}
+.btn[disabled]{opacity:.55;pointer-events:none}
+label{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin:0 0 6px;letter-spacing:.2px}
+input,select,textarea{width:100%;background:var(--bg1);color:var(--ink);border:1px solid var(--line2);border-radius:11px;padding:11px 13px;font-size:14.5px;outline:none;transition:border .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--leaf);box-shadow:0 0 0 3px rgba(47,191,95,.18)}
+input::placeholder,textarea::placeholder{color:var(--faint)}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23a3e635' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:34px}
+textarea{resize:vertical;min-height:80px}
+.field{margin-bottom:14px;min-width:0}
+.field .err{display:none;color:var(--red);font-size:12px;margin-top:5px}
+.field.bad input{border-color:var(--red);box-shadow:0 0 0 3px rgba(255,93,93,.15)}
+.field.bad .err{display:block}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);cursor:pointer}
+.check input{width:18px;height:18px;margin-top:2px;accent-color:var(--leaf);flex:none}
+.switch{position:relative;width:42px;height:24px;flex:none;cursor:pointer}
+.switch input{opacity:0;width:0;height:0;position:absolute}
+.switch i{position:absolute;inset:0;background:var(--bg1);border:1px solid var(--line2);border-radius:999px;transition:.2s}
+.switch i::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--faint);transition:.2s}
+.switch input:checked+i{background:rgba(47,191,95,.3);border-color:var(--leaf)}
+.switch input:checked+i::after{left:21px;background:var(--lime);box-shadow:0 0 8px var(--lime)}
+
+.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.3px;white-space:nowrap}
+.b-Approved{background:rgba(61,220,132,.14);color:var(--ok);border:1px solid rgba(61,220,132,.35)}
+.b-Pending{background:rgba(245,176,46,.13);color:var(--amber);border:1px solid rgba(245,176,46,.35)}
+.b-Suspended{background:rgba(255,93,93,.13);color:var(--red);border:1px solid rgba(255,93,93,.35)}
+.b-Deactivated{background:rgba(102,128,111,.16);color:var(--muted);border:1px solid rgba(102,128,111,.4)}
+.src{font-size:11px;font-weight:600;color:var(--muted);display:inline-flex;gap:5px;align-items:center;white-space:nowrap}
+.chip{border:1px solid var(--line2);background:var(--surf);color:var(--muted);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;transition:.15s}
+.chip:hover{color:var(--ink);border-color:var(--leaf)}
+.chip.on{background:rgba(163,230,53,.12);color:var(--lime);border-color:rgba(163,230,53,.5)}
+.kicker{font-family:var(--disp);font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--lime);display:inline-flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:26px;height:2px;background:var(--grad);border-radius:2px}
+
+main{max-width:1280px;margin:0 auto;padding:0 20px}
+section{scroll-margin-top:calc(var(--nav) + 16px)}
+.sec{padding:72px 0 30px}
+.sec-head{margin-bottom:28px}
+.sec-head h2{font-size:clamp(26px,4vw,40px);margin-top:10px}
+.sec-head p{color:var(--muted);max-width:620px;margin:10px 0 0}
+.card{background:linear-gradient(180deg,var(--surf),var(--bg1));border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.card.glow{border-color:var(--line2);box-shadow:var(--shadow)}
+.grid{display:grid;gap:16px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+
+.hero{min-height:calc(100vh - var(--nav));display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;padding:calc(var(--nav) + 40px) 0 40px;position:relative}
+#heroCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.hero-copy{position:relative;z-index:1}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(163,230,53,.35);background:rgba(163,230,53,.08);color:var(--lime);font-size:12px;font-weight:700;letter-spacing:2px;padding:7px 14px;border-radius:999px;margin-bottom:20px}
+.hero h1{font-size:clamp(38px,6vw,68px);font-weight:700;letter-spacing:-1px}
+.hero h1 .grad{background:linear-gradient(110deg,#2fbf5f,#a3e635 55%,#2dd4bf);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lede{color:var(--muted);font-size:17px;max-width:520px;margin:18px 0 26px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:26px;margin-top:34px;flex-wrap:wrap}
+.hstat b{font-family:var(--disp);font-size:26px;color:var(--lime);display:block}
+.hstat span{font-size:12.5px;color:var(--muted)}
+.hero-stage{position:relative;z-index:1;display:flex;justify-content:center;perspective:1100px}
+#heroPar{will-change:transform}
+#heroTilt{transition:transform .18s ease-out;transform-style:preserve-3d;position:relative}
+#heroCard{filter:drop-shadow(0 30px 50px rgba(0,0,0,.55))}
+#heroCard svg{width:min(440px,88vw);height:auto;display:block}
+.float-chip{position:absolute;font-family:var(--disp);font-weight:700;font-size:13px;padding:9px 15px;border-radius:12px;border:1px solid;backdrop-filter:blur(6px);animation:bob 5s ease-in-out infinite}
+.fc1{top:-16px;right:-8px;color:#06130a;background:var(--grad);border-color:transparent;box-shadow:0 10px 30px rgba(163,230,53,.35)}
+.fc2{bottom:-14px;left:-10px;color:var(--teal);background:rgba(14,26,19,.85);border-color:rgba(45,212,191,.5);animation-delay:1.2s}
+@keyframes bob{50%{transform:translateY(-9px)}}
+.scroll-hint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);color:var(--faint);font-size:12px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.scroll-hint i{width:1px;height:26px;background:linear-gradient(180deg,var(--lime),transparent);animation:hint 1.8s infinite}
+@keyframes hint{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+.ben-grid{grid-template-columns:repeat(4,1fr)}
+.ben{position:relative;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
+.ben:hover{transform:translateY(-5px);border-color:rgba(163,230,53,.45);box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.ben::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--acc,var(--grad))}
+.ben .val{font-family:var(--disp);font-size:34px;font-weight:700;background:var(--acc,var(--grad));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ben h3{font-size:16px;margin:8px 0 6px}
+.ben p{color:var(--muted);font-size:13.5px;margin:0}
+.ben .ic{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(163,230,53,.09);border:1px solid var(--line2);font-size:16px}
+.terms-note{font-size:12px;color:var(--faint);margin-top:16px}
+
+.join-grid{grid-template-columns:1.1fr .9fr;align-items:start}
+.steps{display:flex;flex-direction:column;gap:14px;margin:0;padding:0;list-style:none}
+.steps li{display:flex;gap:14px;align-items:flex-start}
+.steps .n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-family:var(--disp);font-weight:700;font-size:14px;background:rgba(163,230,53,.1);border:1px solid rgba(163,230,53,.4);color:var(--lime)}
+.steps b{display:block;font-size:14.5px}
+.steps span{color:var(--muted);font-size:13px}
+.paper{border:1px dashed var(--line2);background:rgba(163,230,53,.04)}
+.success-num{font-family:var(--disp);font-size:clamp(28px,5vw,40px);font-weight:700;letter-spacing:3px;color:var(--lime);text-shadow:0 0 30px rgba(163,230,53,.4)}
+.timeline{display:flex;margin:18px 0;flex-wrap:wrap}
+.tstep{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--faint);padding:6px 12px;border:1px solid var(--line);border-radius:999px;margin:0 8px 8px 0}
+.tstep.done{color:var(--ok);border-color:rgba(61,220,132,.4);background:rgba(61,220,132,.07)}
+.tstep.now{color:var(--amber);border-color:rgba(245,176,46,.45);background:rgba(245,176,46,.07)}
+.mini-card svg{width:100%;max-width:400px;height:auto;display:block}
+
+.status-wrap{max-width:640px;margin:0 auto}
+.me-banner{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px solid rgba(163,230,53,.35);background:rgba(163,230,53,.06);border-radius:14px;padding:14px 18px;margin-bottom:16px}
+
+footer{border-top:1px solid var(--line);margin-top:70px;padding:40px 0 30px;background:linear-gradient(180deg,transparent,rgba(10,18,13,.8))}
+.foot-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:26px}
+.age{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2px solid var(--amber);color:var(--amber);font-family:var(--disp);font-weight:700;font-size:14px}
+footer h4{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+footer p,footer li{color:var(--faint);font-size:13px}
+footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.foot-base{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--faint);font-size:12.5px}
+
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:calc(var(--nav) + 20px) 20px 40px}
+.login-card{width:min(420px,100%);text-align:center}
+.login-card .brand{justify-content:center;margin-bottom:6px}
+.login-card .brand svg{width:52px;height:52px}
+.hint{border:1px solid rgba(76,195,255,.35);background:rgba(76,195,255,.07);color:var(--info);font-size:12.5px;border-radius:10px;padding:10px 12px;margin:14px 0;text-align:left}
+.passwrap{position:relative}
+.passwrap button{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--muted);font-size:15px;padding:6px}
+
+.admin-wrap{padding-top:calc(var(--nav) + 14px)}
+.subnav{position:sticky;top:var(--nav);z-index:40;background:rgba(6,11,8,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);margin:0 -20px;padding:10px 20px;display:flex;gap:8px;overflow-x:auto}
+.tabbtn{flex:none;border:1px solid transparent;background:transparent;color:var(--muted);font-weight:600;font-size:14px;padding:9px 16px;border-radius:11px;transition:.15s}
+.tabbtn:hover{color:var(--ink)}
+.tabbtn.on{color:var(--lime);background:rgba(163,230,53,.1);border-color:rgba(163,230,53,.4)}
+.tabpane{padding:24px 0 90px}
+.stat-grid{grid-template-columns:repeat(6,1fr)}
+.stat{padding:18px}
+.stat b{font-family:var(--disp);font-size:30px;font-weight:700;display:block;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:12.5px;color:var(--muted)}
+.stat .delta{font-size:11px;color:var(--lime);font-weight:700}
+.chart-grid{grid-template-columns:1fr 1fr;margin-top:16px}
+.legend{display:flex;flex-direction:column;gap:8px;font-size:13px}
+.legend .li{display:flex;align-items:center;gap:9px}
+.legend .sw{width:12px;height:12px;border-radius:4px;flex:none}
+.legend b{margin-left:auto;font-family:var(--disp)}
+.legend small{color:var(--faint);width:42px;text-align:right}
+.feed{display:flex;flex-direction:column;gap:2px;max-height:340px;overflow-y:auto;padding-right:6px}
+.feed .fi{display:flex;gap:12px;align-items:flex-start;padding:10px 8px;border-radius:10px}
+.feed .fi:hover{background:rgba(163,230,53,.04)}
+.feed .ic{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--surf2);border:1px solid var(--line2);font-size:14px}
+.feed p{margin:0;font-size:13.5px}
+.feed time{font-size:11.5px;color:var(--faint)}
+.banner{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-radius:var(--r);padding:18px 22px;margin-bottom:18px;border:1px solid}
+.banner.warnb{border-color:rgba(245,176,46,.45);background:linear-gradient(120deg,rgba(245,176,46,.1),rgba(242,107,216,.06))}
+.banner.liveb{border-color:rgba(163,230,53,.45);background:linear-gradient(120deg,rgba(47,191,95,.12),rgba(45,212,191,.07))}
+.banner b{font-family:var(--disp)}
+.banner p{margin:4px 0 0;color:var(--muted);font-size:13.5px}
+
+/* club link card + panel */
+.linkcard{border:1px solid rgba(76,195,255,.4);background:linear-gradient(120deg,rgba(76,195,255,.1),rgba(45,212,191,.06) 60%,rgba(163,230,53,.05));border-radius:var(--r);padding:20px 22px;margin-bottom:18px}
+.linkcard h3{font-size:16px;display:flex;align-items:center;gap:9px}
+.urlbox{display:flex;gap:10px;align-items:center;background:var(--bg0);border:1px solid var(--line2);border-radius:12px;padding:11px 13px;margin-top:12px}
+.urlbox code{flex:1;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;color:var(--teal);word-break:break-all;line-height:1.5;user-select:all}
+.codebox{background:var(--bg0);border:1px dashed var(--line2);border-radius:12px;padding:11px 13px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;color:var(--lime);word-break:break-all;user-select:all;line-height:1.6}
+.hostwarn{border:1px solid rgba(245,176,46,.45);background:rgba(245,176,46,.08);border-radius:12px;padding:13px 15px;font-size:13px;color:#ffd899;margin-top:14px}
+.hostwarn b{color:var(--amber);font-family:var(--disp)}
+.hostwarn ol{margin:8px 0 0;padding-left:18px}
+.hostwarn li{margin-bottom:6px}
+#linkBack{position:fixed;inset:0;background:rgba(3,6,4,.75);backdrop-filter:blur(4px);z-index:92;opacity:0;pointer-events:none;transition:.25s}
+#linkBack.show{opacity:1;pointer-events:auto}
+#linkPanel{position:fixed;left:50%;top:50%;transform:translate(-50%,-46%) scale(.97);width:min(620px,calc(100vw - 24px));max-height:88vh;overflow-y:auto;z-index:93;background:var(--bg1);border:1px solid var(--line2);border-radius:20px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.28s cubic-bezier(.2,.8,.2,1)}
+#linkPanel.show{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+.link-head{display:flex;align-items:center;gap:12px;padding:18px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg1);z-index:2}
+.link-head .x{margin-left:auto;background:none;border:1px solid var(--line2);color:var(--muted);width:34px;height:34px;border-radius:10px;font-size:15px}
+.link-head .x:hover{color:var(--red);border-color:var(--red)}
+#linkBody{padding:20px 22px 24px}
+.lsec{margin-bottom:20px}
+.lsec h4{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--faint);margin-bottom:9px}
+.qr-tile{background:#fff;border-radius:14px;padding:12px;width:184px;height:184px;display:grid;place-items:center;flex:none}
+.qr-tile img{width:160px;height:160px}
+
+.toolbar{display:flex;flex-direction:column;gap:12px;margin-bottom:14px}
+.tb-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tb-row .grow{flex:1;min-width:220px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.views{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.view-chip{display:inline-flex;align-items:center;gap:6px;border:1px dashed var(--line2);border-radius:999px;padding:5px 8px 5px 12px;font-size:12.5px;color:var(--teal);background:rgba(45,212,191,.06);cursor:pointer}
+.view-chip:hover{border-color:var(--teal)}
+.view-chip button{background:none;border:none;color:var(--faint);font-size:13px;padding:0 3px}
+.view-chip button:hover{color:var(--red)}
+.mtable{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--surf)}
+.mrow{display:grid;grid-template-columns:30px 26px 118px 1.4fr 92px 118px 104px 58px 52px 30px;gap:10px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);font-size:13.5px;transition:background .15s}
+.mrow:last-child{border-bottom:none}
+.mrow.head{background:var(--bg1);color:var(--faint);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px}
+.mrow.data{cursor:pointer}
+.mrow.data:hover{background:rgba(163,230,53,.045)}
+.mrow.sel{background:rgba(76,195,255,.07)}
+.mrow .id{font-family:var(--disp);font-weight:700;color:var(--lime);letter-spacing:.5px;font-size:13px}
+.mrow .who b{display:block;font-size:14px}
+.mrow .who span{color:var(--faint);font-size:12px}
+.mrow input[type=checkbox]{width:17px;height:17px;accent-color:var(--leaf);cursor:pointer}
+.drag-h{color:var(--faint);cursor:grab;font-size:15px;user-select:none;text-align:center}
+.mrow.dragging{opacity:.4}
+.mrow.drop-target{box-shadow:inset 0 2px 0 var(--lime)}
+.chev{color:var(--faint)}
+.mcount{font-size:12.5px;color:var(--faint);margin-top:10px}
+.empty{padding:50px 20px;text-align:center;color:var(--muted)}
+.empty .big{font-size:38px;margin-bottom:10px}
+.movebtns{display:flex;gap:4px;justify-content:center}
+.movebtns button{background:var(--surf2);border:1px solid var(--line2);color:var(--muted);border-radius:7px;width:24px;height:24px;font-size:11px;padding:0}
+.movebtns button:hover{color:var(--lime);border-color:var(--leaf)}
+
+#bulkBar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(140px);z-index:70;background:rgba(14,26,19,.95);backdrop-filter:blur(12px);border:1px solid rgba(163,230,53,.4);border-radius:16px;padding:10px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;box-shadow:var(--shadow);transition:transform .3s cubic-bezier(.2,.8,.2,1);max-width:calc(100vw - 24px)}
+#bulkBar.show{transform:translateX(-50%) translateY(0)}
+#bulkBar .cnt{font-family:var(--disp);font-weight:700;color:var(--lime);padding:0 8px;white-space:nowrap}
+
+#drawerBack{position:fixed;inset:0;background:rgba(3,6,4,.7);backdrop-filter:blur(3px);z-index:80;opacity:0;pointer-events:none;transition:.25s}
+#drawerBack.show{opacity:1;pointer-events:auto}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100vw);z-index:81;background:var(--bg1);border-left:1px solid var(--line2);transform:translateX(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(0,0,0,.5)}
+#drawer.show{transform:none}
+.drawer-head{display:flex;align-items:center;gap:12px;padding:18px 20px;border-bottom:1px solid var(--line)}
+.avatar{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-family:var(--disp);font-weight:700;font-size:17px;background:var(--grad3);color:#06130a;flex:none}
+.drawer-head .x{margin-left:auto;background:none;border:1px solid var(--line2);color:var(--muted);width:34px;height:34px;border-radius:10px;font-size:15px}
+.drawer-head .x:hover{color:var(--red);border-color:var(--red)}
+#drawerBody{overflow-y:auto;padding:20px;flex:1}
+.dsec{margin-bottom:20px}
+.dsec h4{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--faint);margin-bottom:10px}
+.meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13px}
+.meta-grid .mi{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.meta-grid .mi span{display:block;font-size:10.5px;color:var(--faint);text-transform:uppercase;letter-spacing:1px}
+.status-actions{display:flex;gap:8px;flex-wrap:wrap}
+body.locked{overflow:hidden}
+
+.studio-grid{grid-template-columns:330px 1fr;align-items:start}
+.controls{position:sticky;top:calc(var(--nav) + 70px);display:flex;flex-direction:column;gap:14px;max-height:calc(100vh - var(--nav) - 100px);overflow-y:auto;padding-right:4px}
+.ctl{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.ctl label{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.ctl label output{color:var(--lime);font-family:var(--disp);font-size:12px}
+.ctl input[type=range]{padding:0;height:26px;background:transparent;border:none;box-shadow:none;accent-color:var(--leaf)}
+.ctl .huerange{background:linear-gradient(90deg,hsl(0,70%,45%),hsl(60,70%,45%),hsl(120,70%,45%),hsl(180,70%,45%),hsl(240,70%,45%),hsl(300,70%,45%),hsl(360,70%,45%));border-radius:999px;height:10px;-webkit-appearance:none;appearance:none}
+.ctl .huerange::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid #06130a;box-shadow:0 0 0 2px var(--lime)}
+.ctl-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ctl-row span{font-size:13.5px;font-weight:600}
+.studio-stage{display:flex;flex-direction:column;align-items:center;gap:18px}
+#studioPreview svg{width:min(560px,100%);height:auto;display:block;filter:drop-shadow(0 24px 50px rgba(0,0,0,.5))}
+.studio-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+
+.ben-row{display:grid;grid-template-columns:90px 1fr 1.4fr auto auto;gap:10px;align-items:end;padding:14px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:var(--surf)}
+.ben-row.off{opacity:.55}
+.set-grid{grid-template-columns:1.15fr .85fr;align-items:start}
+.kv{display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.kv span{color:var(--faint)}
+.kv b{color:var(--ink);font-weight:600;text-align:right}
+
+#toasts{position:fixed;top:calc(var(--nav) + 12px);right:16px;z-index:100;display:flex;flex-direction:column;gap:10px;max-width:min(360px,calc(100vw - 32px))}
+.toast{background:rgba(14,26,19,.96);border:1px solid var(--line2);border-left:3px solid var(--leaf);border-radius:12px;padding:12px 16px;font-size:13.5px;box-shadow:var(--shadow);animation:tin .3s cubic-bezier(.2,.8,.2,1)}
+.toast.ok{border-left-color:var(--ok)}.toast.err{border-left-color:var(--red)}.toast.warn{border-left-color:var(--amber)}.toast.info{border-left-color:var(--info)}
+@keyframes tin{from{transform:translateX(30px);opacity:0}}
+.toast.out{transition:.3s;opacity:0;transform:translateX(30px)}
+#snack{position:fixed;left:50%;bottom:86px;transform:translateX(-50%) translateY(160px);z-index:90;background:rgba(14,26,19,.97);border:1px solid var(--line2);border-radius:14px;padding:12px 16px;display:flex;gap:14px;align-items:center;box-shadow:var(--shadow);transition:transform .3s;font-size:13.5px;max-width:calc(100vw - 24px)}
+#snack.show{transform:translateX(-50%) translateY(0)}
+#burst{position:fixed;inset:0;z-index:95;pointer-events:none}
+
+#printArea{display:none}
+@media print{
+  body>*{display:none!important}
+  #printArea{display:block!important;color:#000;background:#fff;font-family:Arial,sans-serif;padding:24px}
+  #printArea table{width:100%;border-collapse:collapse;font-size:12px}
+  #printArea th,#printArea td{border:1px solid #999;padding:6px 8px;text-align:left}
+  #printArea h1,#printArea h2{font-family:Arial,sans-serif}
+}
+
+@media (max-width:1080px){
+  .stat-grid{grid-template-columns:repeat(3,1fr)}
+  .ben-grid{grid-template-columns:repeat(2,1fr)}
+  .mrow{grid-template-columns:30px 26px 110px 1.3fr 92px 104px 58px 30px}
+  .mrow .c-src,.mrow .c-joined{display:none}
+}
+@media (max-width:880px){
+  .hero{grid-template-columns:1fr;padding-top:calc(var(--nav) + 26px);min-height:auto;gap:44px}
+  .hero-stage{order:2}
+  .join-grid,.chart-grid,.set-grid,.studio-grid{grid-template-columns:1fr}
+  .controls{position:static;max-height:none}
+  .foot-grid{grid-template-columns:1fr}
+  .navlinks{display:none;position:absolute;top:var(--nav);left:0;right:0;background:rgba(6,11,8,.97);border-bottom:1px solid var(--line2);flex-direction:column;padding:12px 20px;gap:2px}
+  .navlinks.open{display:flex}
+  .navlinks a{padding:12px}
+  .burger{display:block}
+  .frow{grid-template-columns:1fr}
+  .ben-row{grid-template-columns:1fr 1fr;gap:10px}
+}
+@media (max-width:600px){
+  .nav-cta,.nav-view{display:none}
+  .linkbtn span{display:none}
+  .linkbtn{padding:9px 11px}
+  .pill{padding:6px 9px;font-size:11px}
+  .brand b{font-size:18px}
+  .nav{gap:8px;padding:0 14px}
+}
+@media (max-width:720px){
+  .stat-grid{grid-template-columns:repeat(2,1fr)}
+  .ben-grid{grid-template-columns:1fr}
+  .mrow.head{display:none}
+  .mrow{grid-template-columns:26px 1fr auto;grid-template-areas:"chk who status" "chk meta status";row-gap:4px;padding:14px}
+  .mrow .c-chk{grid-area:chk}
+  .mrow .c-drag,.mrow .c-id,.mrow .c-ver,.mrow .c-card,.mrow .c-chev,.mrow .c-src,.mrow .c-joined{display:none}
+  .mrow .who{grid-area:who}
+  .mrow .c-status{grid-area:status;justify-self:end}
+  .mrow .c-meta{display:block!important;grid-area:meta;color:var(--faint);font-size:12px}
+  #drawer{top:auto;height:92vh;width:100vw;border-left:none;border-top:1px solid var(--line2);border-radius:20px 20px 0 0;transform:translateY(105%)}
+  #drawer.show{transform:none}
+  .hero-stats{gap:18px}
+  #toasts{left:16px;right:16px;max-width:none}
+  .qr-tile{width:150px;height:150px}
+  .qr-tile img{width:126px;height:126px}
+}
+@media (min-width:721px){.mrow .c-meta{display:none}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header><div class="nav" id="navRoot"></div></header>
+
+<div id="app">
+<main>
+
+  <div id="publicView">
+    <section class="hero" id="sec-home" data-section="home">
+      <canvas id="heroCanvas" aria-hidden="true"></canvas>
+      <div class="hero-copy">
+        <span class="hero-tag reveal">🌿 PRIVATE MEMBERS CLUB · ADULTS 18+</span>
+        <h1 class="reveal" style="--d:.08s">Good people.<br><span class="grad">Gud Vybes.</span></h1>
+        <p class="lede reveal" style="--d:.16s">Join the club in under a minute — from your own phone. Get your membership number instantly, get verified in-store, and unlock member-only discounts and perks.</p>
+        <div class="hero-cta reveal" style="--d:.24s">
+          <a class="btn" href="#/join">Become a member →</a>
+          <a class="btn ghost" href="#/status">Check my status</a>
+        </div>
+        <div class="hero-stats reveal" style="--d:.32s">
+          <div class="hstat"><b id="statMembersPub">0</b><span>active members</span></div>
+          <div class="hstat"><b id="statDiscountPub">15%</b><span>member discount</span></div>
+          <div class="hstat"><b>&lt; 1 min</b><span>to sign up</span></div>
+        </div>
+      </div>
+      <div class="hero-stage reveal" style="--d:.2s" id="heroStage">
+        <div id="heroPar"><div id="heroTilt">
+          <div id="heroCard"></div>
+          <span class="float-chip fc1">15% OFF</span>
+          <span class="float-chip fc2">✓ VERIFIED MEMBER</span>
+        </div></div>
+      </div>
+      <div class="scroll-hint" aria-hidden="true">scroll<i></i></div>
+    </section>
+
+    <section class="sec" id="sec-benefits" data-section="benefits">
+      <div class="sec-head reveal"><span class="kicker">Member benefits</span>
+        <h2>Why join the club?</h2>
+        <p>Every approved member qualifies for the programme below — discounts apply to designated products, subject to the approved programme terms.</p>
+      </div>
+      <div class="grid ben-grid" id="benefitGrid"></div>
+      <p class="terms-note reveal" id="benefitTerms"></p>
+    </section>
+
+    <section class="sec" id="sec-join" data-section="join">
+      <div class="sec-head reveal"><span class="kicker" style="color:var(--teal)">Registration</span>
+        <h2>Register on your own device</h2>
+        <p>Fill this in on your phone or computer. Your details go straight to the club — staff verify your ID in-store and activate your benefits.</p>
+      </div>
+      <div class="grid join-grid">
+        <div class="card glow reveal" id="joinCard">
+          <form id="joinForm" novalidate>
+            <div class="frow">
+              <div class="field" data-f="name"><label for="j-name">Name *</label><input id="j-name" name="name" autocomplete="given-name" placeholder="e.g. Thabo"/><small class="err"></small></div>
+              <div class="field" data-f="surname"><label for="j-surname">Surname *</label><input id="j-surname" name="surname" autocomplete="family-name" placeholder="e.g. Mokoena"/><small class="err"></small></div>
+            </div>
+            <div class="frow">
+              <div class="field" data-f="dob"><label for="j-dob">Date of birth *</label><input id="j-dob" name="dob" type="date"/><small class="err"></small></div>
+              <div class="field" data-f="idNumber"><label for="j-id">ID number *</label><input id="j-id" name="idNumber" inputmode="numeric" maxlength="13" placeholder="13-digit SA ID"/><small class="err"></small></div>
+            </div>
+            <div class="frow">
+              <div class="field" data-f="cellphone"><label for="j-cell">Cellphone number *</label><input id="j-cell" name="cellphone" inputmode="tel" autocomplete="tel" placeholder="e.g. 072 314 8890"/><small class="err"></small></div>
+              <div class="field" data-f="email"><label for="j-email">Email (optional)</label><input id="j-email" name="email" type="email" autocomplete="email" placeholder="you@example.com"/><small class="err"></small></div>
+            </div>
+            <div class="field" data-f="consent">
+              <label class="check"><input type="checkbox" name="consent"/><span>I am 18 or older and I agree to the Gud Vybes membership programme terms and privacy notice.</span></label>
+              <small class="err"></small>
+            </div>
+            <button class="btn block" type="submit" id="joinBtn">🌿 Submit my registration</button>
+            <p class="terms-note" id="joinSyncNote" style="margin-bottom:0"></p>
+          </form>
+          <div id="joinSuccess" style="display:none">
+            <div style="text-align:center;padding:8px 0 4px">
+              <div style="font-size:40px">🎉</div>
+              <h3 style="font-size:22px;margin:8px 0 4px">You're in the queue!</h3>
+              <p style="color:var(--muted);font-size:13.5px;margin:0 0 14px">Save your membership number — you'll need it with your cellphone number to check your status.</p>
+              <div class="success-num" id="successNum">GV-000000</div>
+              <div style="margin:12px 0"><button class="btn soft sm" data-action="copy-num">📋 Copy number</button></div>
+            </div>
+            <div class="timeline" id="successTimeline"></div>
+            <div class="mini-card" id="successCard" style="display:flex;justify-content:center"></div>
+            <div style="display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap">
+              <a class="btn sm" href="#/status">Check my status</a>
+              <button class="btn ghost sm" data-action="join-another">Register someone else</button>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div class="card reveal" style="--d:.1s">
+            <h3 style="font-size:16px;margin-bottom:16px">How it works</h3>
+            <ol class="steps">
+              <li><span class="n">1</span><div><b>Register here — on your phone</b><span>Name, surname, date of birth, ID number and cellphone. Takes under a minute.</span></div></li>
+              <li><span class="n">2</span><div><b>Get your number instantly</b><span>Your GV- membership number is issued on the spot.</span></div></li>
+              <li><span class="n">3</span><div><b>Verify in-store</b><span>Bring your ID book/card. Staff approve your membership and issue your card.</span></div></li>
+              <li><span class="n">4</span><div><b>Enjoy the benefits</b><span>Discounts and perks activate the moment you're approved.</span></div></li>
+            </ol>
+          </div>
+          <div class="card paper reveal" style="--d:.18s">
+            <h3 style="font-size:16px">📄 Prefer paper?</h3>
+            <p style="color:var(--muted);font-size:13.5px;margin:8px 0 14px">We also provide a physical application form in-store. Hand it to staff and they'll capture it into the same system — your membership works exactly the same.</p>
+            <button class="btn soft sm" data-action="print-app">🖨 Print blank application form</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="sec-status" data-section="status">
+      <div class="sec-head reveal" style="text-align:center"><span class="kicker" style="color:var(--amber);justify-content:center">My membership</span>
+        <h2>Check your status</h2>
+        <p style="margin-left:auto;margin-right:auto">Enter your membership number and the cellphone number you registered with.</p>
+      </div>
+      <div class="status-wrap">
+        <div id="mePanel"></div>
+        <div class="card glow reveal">
+          <form id="statusForm" novalidate>
+            <div class="frow">
+              <div class="field" data-f="mid"><label for="s-id">Membership number</label><input id="s-id" name="mid" placeholder="GV-XXXXXX" style="text-transform:uppercase"/><small class="err"></small></div>
+              <div class="field" data-f="mcell"><label for="s-cell">Cellphone number</label><input id="s-cell" name="mcell" inputmode="tel" placeholder="072 314 8890"/><small class="err"></small></div>
+            </div>
+            <button class="btn block" type="submit">🔎 Check my membership</button>
+          </form>
+        </div>
+        <div id="statusResult" style="margin-top:16px"></div>
+      </div>
+    </section>
+  </div>
+
+  <div id="loginView" style="display:none">
+    <div class="login-wrap"><div class="card glow login-card">
+      <div class="brand" id="loginBrand"></div>
+      <h2 style="font-size:22px;margin:6px 0 2px">Staff console</h2>
+      <p style="color:var(--muted);font-size:13px;margin:0 0 18px">Sign in to manage members, cards and reports.</p>
+      <div class="hint" id="loginHint" style="display:none">🔑 First time here? Use <b>admin</b> / <b>gudvybes2026</b> — then change it in Settings → Security.</div>
+      <form id="loginForm" novalidate style="text-align:left">
+        <div class="field" data-f="user"><label for="loginUser">Username</label><input id="loginUser" name="user" autocomplete="username"/><small class="err"></small></div>
+        <div class="field" data-f="pass"><label for="loginPass">Password</label>
+          <div class="passwrap"><input id="loginPass" name="pass" type="password" autocomplete="current-password"/><button type="button" data-action="login-eye" aria-label="Show password">👁</button></div>
+          <small class="err"></small></div>
+        <button class="btn block" type="submit">Sign in →</button>
+      </form>
+      <p style="margin:16px 0 0"><a href="#/home" style="font-size:13px;color:var(--muted)">← Back to the club</a></p>
+    </div></div>
+  </div>
+
+  <div id="adminView" style="display:none" class="admin-wrap">
+    <div class="subnav" id="adminTabs">
+      <button class="tabbtn" data-action="tab" data-tab="overview">📊 Overview</button>
+      <button class="tabbtn" data-action="tab" data-tab="members">👥 Members</button>
+      <button class="tabbtn" data-action="tab" data-tab="studio">💳 Card Studio</button>
+      <button class="tabbtn" data-action="tab" data-tab="benefits">🎁 Benefits</button>
+      <button class="tabbtn" data-action="tab" data-tab="settings">⚙️ Settings</button>
+    </div>
+
+    <div class="tabpane" id="tab-overview">
+      <div id="ovLink"></div>
+      <div id="ovBanner"></div>
+      <div class="grid stat-grid" id="ovStats"></div>
+      <div class="grid chart-grid">
+        <div class="card"><h3 style="font-size:15px;margin-bottom:14px">Membership status</h3>
+          <div style="display:flex;gap:22px;align-items:center;flex-wrap:wrap"><div id="donutChart"></div><div class="legend" id="donutLegend" style="flex:1;min-width:180px"></div></div>
+        </div>
+        <div class="card"><h3 style="font-size:15px;margin-bottom:14px">Where sign-ups come from</h3><div id="srcChart"></div></div>
+      </div>
+      <div class="card" style="margin-top:16px"><h3 style="font-size:15px;margin-bottom:10px">Registrations — last 12 months</h3><div id="barsChart"></div></div>
+      <div class="grid chart-grid" style="margin-top:16px">
+        <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><h3 style="font-size:15px">Live activity</h3><button class="btn soft xs" data-action="sync-now">↻ Refresh</button></div><div class="feed" id="activityList"></div></div>
+        <div class="card"><h3 style="font-size:15px;margin-bottom:14px">Quick actions</h3>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <button class="btn info" data-action="link-panel">🔗 Link devices / get my link</button>
+            <button class="btn" data-action="member-new">➕ Register a member (paper form)</button>
+            <button class="btn soft" data-action="goto" data-to="studio">💳 Issue / replace a card</button>
+            <button class="btn soft" data-action="export-csv">⬇ Export members (CSV)</button>
+            <button class="btn soft" data-action="print-report">🖨 Print membership report</button>
+            <button class="btn warn" data-action="print-poster">📱 Print “scan to join” QR poster</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabpane" id="tab-members" style="display:none">
+      <div class="toolbar">
+        <div class="tb-row">
+          <input class="grow" id="mSearch" placeholder="🔎 Search membership #, name, surname, cellphone or ID…"/>
+          <select id="mSort" style="width:auto">
+            <option value="new">Newest first</option><option value="old">Oldest first</option>
+            <option value="name">Name A–Z</option><option value="status">Status</option><option value="custom">Custom order (drag)</option>
+          </select>
+          <button class="btn soft sm" data-action="sync-now" title="Pull latest registrations">↻</button>
+          <button class="btn soft sm" data-action="export-csv">⬇ CSV</button>
+          <button class="btn sm" data-action="member-new">➕ New member</button>
+        </div>
+        <div class="tb-row">
+          <div class="chips" id="chipRow">
+            <button class="chip" data-action="chip" data-status="">All</button>
+            <button class="chip" data-action="chip" data-status="Pending">🕐 Pending</button>
+            <button class="chip" data-action="chip" data-status="Approved">✅ Approved</button>
+            <button class="chip" data-action="chip" data-status="Suspended">⛔ Suspended</button>
+            <button class="chip" data-action="chip" data-status="Deactivated">🚫 Deactivated</button>
+            <button class="chip" data-action="toggle" data-t="verifiedOnly">✓ Verified only</button>
+            <button class="chip" data-action="toggle" data-t="selfOnly">📱 Self sign-ups</button>
+            <button class="chip" data-action="toggle" data-t="needsCard">💳 Needs card</button>
+          </div>
+        </div>
+        <div class="tb-row views" id="viewsRow"></div>
+      </div>
+      <div class="mtable">
+        <div class="mrow head">
+          <span class="c-chk"><input type="checkbox" id="checkAll" data-action="check-all" aria-label="Select all"/></span>
+          <span class="c-drag"></span><span class="c-id">Member #</span><span>Member</span>
+          <span class="c-joined">Joined</span><span class="c-src">Source</span><span class="c-status">Status</span>
+          <span class="c-ver">Verified</span><span class="c-card">Card</span><span class="c-chev"></span>
+        </div>
+        <div id="mRows"></div>
+      </div>
+      <div class="mcount" id="mCount"></div>
+    </div>
+
+    <div class="tabpane" id="tab-studio" style="display:none">
+      <div class="sec-head" style="margin-bottom:18px"><span class="kicker" style="color:var(--magenta)">Card studio</span>
+        <h2 style="font-size:26px;margin-top:8px">Design &amp; issue membership cards</h2>
+        <p>Every control updates the card live. The design is shared club-wide — members see the same card on their own devices.</p>
+      </div>
+      <div class="grid studio-grid">
+        <div class="controls" id="studioControls">
+          <div class="ctl"><label>Accent hue <output id="o-hue">142°</output></label><input class="huerange" type="range" min="0" max="360" value="142" data-design="hue"/></div>
+          <div class="ctl"><label>Finish</label><select data-design="finish"><option value="aurora">Aurora</option><option value="metallic">Metallic</option><option value="matte">Matte</option><option value="midnight">Midnight</option></select></div>
+          <div class="ctl"><label>Corner radius <output id="o-radius">18</output></label><input type="range" min="6" max="30" value="18" data-design="radius"/></div>
+          <div class="ctl"><label>Glow <output id="o-glow">55%</output></label><input type="range" min="0" max="100" value="55" data-design="glow"/></div>
+          <div class="ctl"><label>Logo size <output id="o-logoScale">100%</output></label><input type="range" min="70" max="140" value="100" data-design="logoScale"/></div>
+          <div class="ctl"><label>Name style</label><select data-design="nameCase"><option value="upper">UPPERCASE</option><option value="title">Title Case</option></select></div>
+          <div class="ctl ctl-row"><span>Leaf watermark</span><label class="switch"><input type="checkbox" checked data-design="pattern"/><i></i></label></div>
+          <div class="ctl ctl-row"><span>Film grain</span><label class="switch"><input type="checkbox" checked data-design="grain"/><i></i></label></div>
+          <div class="ctl ctl-row"><span>ID barcode strip</span><label class="switch"><input type="checkbox" checked data-design="barcode"/><i></i></label></div>
+          <div class="ctl ctl-row"><span>Show status on card</span><label class="switch"><input type="checkbox" checked data-design="showStatus"/><i></i></label></div>
+          <div style="display:flex;gap:8px"><button class="btn soft sm" style="flex:1" data-action="studio-random">🎲 Randomize</button><button class="btn soft sm" style="flex:1" data-action="studio-reset">↺ Reset</button></div>
+        </div>
+        <div class="card glow studio-stage">
+          <div id="studioPreview"></div>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;width:100%">
+            <label style="margin:0;white-space:nowrap" for="studioMember">Issue to:</label>
+            <select id="studioMember" style="max-width:280px"></select>
+          </div>
+          <div class="studio-actions">
+            <button class="btn" data-action="studio-issue">💳 Issue card</button>
+            <button class="btn warn" data-action="studio-replace">🔄 Replace card</button>
+            <button class="btn info" data-action="studio-export">⬇ Download PNG</button>
+          </div>
+          <p class="terms-note" id="studioMeta" style="text-align:center"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabpane" id="tab-benefits" style="display:none">
+      <div class="sec-head" style="margin-bottom:18px"><span class="kicker" style="color:var(--gold)">Programme</span>
+        <h2 style="font-size:26px;margin-top:8px">Membership benefits &amp; terms</h2>
+        <p>Changes publish instantly to the public site and to every member's device.</p>
+      </div>
+      <div id="benList"></div>
+      <button class="btn soft sm" data-action="benefit-add" style="margin:6px 0 22px">➕ Add benefit</button>
+      <div class="card"><h3 style="font-size:15px;margin-bottom:10px">📜 Approved programme terms</h3>
+        <form id="termsForm"><textarea id="termsInput" rows="4"></textarea>
+        <div style="margin-top:10px"><button class="btn sm" type="submit">Save terms</button></div></form>
+      </div>
+    </div>
+
+    <div class="tabpane" id="tab-settings" style="display:none">
+      <div class="sec-head" style="margin-bottom:18px"><span class="kicker" style="color:var(--blue)">Settings</span>
+        <h2 style="font-size:26px;margin-top:8px">Sync, security &amp; data</h2>
+      </div>
+      <div class="grid set-grid">
+        <div class="card glow" id="syncBody"></div>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div class="card"><h3 style="font-size:15px;margin-bottom:12px">🔐 Security</h3>
+            <form id="passForm" novalidate>
+              <div class="field" data-f="cur"><label>Current password</label><input name="cur" type="password" autocomplete="current-password"/><small class="err"></small></div>
+              <div class="frow">
+                <div class="field" data-f="np"><label>New password</label><input name="np" type="password" autocomplete="new-password"/><small class="err"></small></div>
+                <div class="field" data-f="np2"><label>Confirm new</label><input name="np2" type="password" autocomplete="new-password"/><small class="err"></small></div>
+              </div>
+              <button class="btn sm" type="submit">Update password</button>
+            </form>
+          </div>
+          <div class="card"><h3 style="font-size:15px;margin-bottom:12px">🗄 Data</h3>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn soft sm" data-action="export-json">⬇ Backup (JSON)</button>
+              <button class="btn soft sm" data-action="import-json">⬆ Restore backup</button>
+              <button class="btn warn sm" data-action="reseed">♻ Reload demo data</button>
+              <button class="btn danger sm" data-action="wipe">🗑 Remove all members</button>
+            </div>
+            <p class="terms-note">Backups include members, benefits, activity and settings. “Remove all members” can be undone for a few seconds and syncs to all devices.</p>
+          </div>
+          <div class="card"><h3 style="font-size:15px;margin-bottom:8px">ℹ️ About this console</h3><div id="aboutBody"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer id="siteFooter">
+  <main>
+    <div class="foot-grid">
+      <div>
+        <div class="brand" style="margin-bottom:12px" id="footBrand"></div>
+        <p style="max-width:340px">A private, adults-only members club. Membership is personal and non-transferable, and does not authorise any unlawful activity. Enjoy responsibly.</p>
+        <span class="age">18+</span>
+      </div>
+      <div><h4>Programme terms</h4><p id="footerTerms"></p></div>
+      <div><h4>Quick links</h4>
+        <ul>
+          <li><a href="#/join">Register on your device</a></li>
+          <li><a href="#/status">Check my status</a></li>
+          <li><a href="#/benefits">Member benefits</a></li>
+          <li><a href="#/admin">Staff console</a></li>
+          <li><a href="#" data-action="link-panel">🔗 Link a device</a></li>
+        </ul>
+        <div style="margin-top:14px" id="footSync"></div>
+      </div>
+    </div>
+    <div class="foot-base"><span>© 2026 Gud Vybes Members Club</span><span>🌿 Good people. Gud Vybes.</span></div>
+  </main>
+</footer>
+</div>
+
+<div id="linkBack" data-action="link-close"></div>
+<div id="linkPanel" role="dialog" aria-modal="true" aria-label="Link devices">
+  <div class="link-head">
+    <span style="font-size:22px">🔗</span>
+    <div><h3 style="font-size:17px">Link devices</h3><div style="font-size:12px;color:var(--faint)">Your club link, QR code and pairing code</div></div>
+    <button class="x" data-action="link-close" aria-label="Close">✕</button>
+  </div>
+  <div id="linkBody"></div>
+</div>
+
+<div id="drawerBack" data-action="drawer-close"></div>
+<aside id="drawer" role="dialog" aria-modal="true" aria-label="Member details">
+  <div class="drawer-head" id="drawerHead"></div>
+  <div id="drawerBody"></div>
+</aside>
+<div id="bulkBar"></div>
+<div id="snack"><span id="snackMsg"></span><button class="btn sm" data-action="undo">Undo</button><button class="btn ghost xs" data-action="snack-close">✕</button></div>
+<div id="toasts" aria-live="polite"></div>
+<canvas id="burst" aria-hidden="true"></canvas>
+<div id="printArea"></div>
+<input type="file" id="importFile" accept="application/json,.json" style="display:none"/>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const now=()=>new Date().toISOString();
+const uid=()=>"GV-"+Date.now().toString(36).toUpperCase().slice(-5)+Math.floor(Math.random()*90+10);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const debounce=(fn,ms)=>{let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>fn(...a),ms)}};
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const SS={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}},del(k){try{sessionStorage.removeItem(k)}catch(e){}}};
+function toast(msg,type="ok",ms=3400){const t=document.createElement("div");t.className="toast "+type;t.innerHTML=msg;$("#toasts").appendChild(t);setTimeout(()=>{t.classList.add("out");setTimeout(()=>t.remove(),320)},ms)}
+function fmtDate(d){if(!d)return"—";const x=new Date(d);return isNaN(x)?"—":x.toLocaleDateString("en-ZA",{day:"2-digit",month:"short",year:"numeric"})}
+function relTime(ts){const s=(Date.now()-new Date(ts).getTime())/1000;if(s<60)return"just now";if(s<3600)return Math.floor(s/60)+"m ago";if(s<86400)return Math.floor(s/3600)+"h ago";if(s<86400*30)return Math.floor(s/86400)+"d ago";return fmtDate(ts)}
+function normCell(v){v=String(v||"").replace(/[\s\-()]/g,"");if(v.startsWith("+27"))v="0"+v.slice(3);else if(v.startsWith("27")&&v.length===11)v="0"+v.slice(2);return v}
+const validCell=v=>/^0[6-8]\d{8}$/.test(v);
+const fmtCell=v=>v&&v.length===10?v.slice(0,3)+" "+v.slice(3,6)+" "+v.slice(6):v;
+function luhnValid(n){if(!/^\d{13}$/.test(n))return false;let s=0,alt=false;for(let i=n.length-1;i>=0;i--){let d=+n[i];if(alt){d*=2;if(d>9)d-=9}s+=d;alt=!alt}return s%10===0}
+function luhnCheckDigit(base){for(let c=0;c<10;c++)if(luhnValid(base+c))return String(c);return"0"}
+const said=(dob,seq)=>{const b=dob.slice(2,4)+dob.slice(5,7)+dob.slice(8,10)+seq+"08";return b+luhnCheckDigit(b)};
+function idDob(id){const yy=+id.slice(0,2);const c=yy<=(new Date().getFullYear()%100)?2000:1900;return(c+yy)+"-"+id.slice(2,4)+"-"+id.slice(4,6)}
+function age(dob){const d=new Date(dob),t=new Date();let a=t.getFullYear()-d.getFullYear();if(t.getMonth()<d.getMonth()||(t.getMonth()===d.getMonth()&&t.getDate()<d.getDate()))a--;return a}
+function deviceInfo(){const ua=navigator.userAgent;const type=/iPad|Tablet/i.test(ua)?"tablet":/Mobi|Android|iPhone/i.test(ua)?"mobile":"desktop";let label=type==="mobile"?"Phone":type==="tablet"?"Tablet":"Computer";if(/iPhone|iPad/i.test(ua))label="iPhone / iPad";else if(/Android/i.test(ua))label="Android phone";else if(/Windows/i.test(ua))label="Windows PC";else if(/Mac/i.test(ua))label="Mac";const br=/Edg\//.test(ua)?"Edge":/Chrome\//.test(ua)?"Chrome":/Firefox\//.test(ua)?"Firefox":/Safari\//.test(ua)?"Safari":"Browser";return{type,label:label+" · "+br}}
+function download(name,content,mime){const b=content instanceof Blob?content:new Blob([content],{type:mime||"text/plain"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+function setErr(form,key,msg){const f=form.querySelector(`[data-f="${key}"]`);if(!f)return;f.classList.toggle("bad",!!msg);const e=f.querySelector(".err");if(e)e.textContent=msg||""}
+const clearErrs=form=>form.querySelectorAll(".field.bad").forEach(f=>f.classList.remove("bad"));
+const reducedMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const HOSTED=/^https?:$/.test(location.protocol);
+const baseUrl=()=>location.href.split("#")[0].split("?")[0];
+
+async function copyText(text,label){
+  let ok=false;
+  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);ok=true}}catch(e){}
+  if(!ok){try{const ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;top:-1000px;opacity:0";document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,text.length);ok=document.execCommand("copy");ta.remove()}catch(e){}}
+  if(ok)toast("📋 "+label+" copied");
+  else{openLinkPanel();toast("Your browser blocked copying — the text is selected below, long-press or Ctrl+C to copy.","warn",6000)}
+}
+
+const subtle=(window.crypto&&crypto.subtle)?crypto.subtle:null;
+function b64e(bytes){let s="";const b=new Uint8Array(bytes);for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function b64d(str){str=str.replace(/-/g,"+").replace(/_/g,"/");while(str.length%4)str+="=";const s=atob(str);const b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return b}
+function djb2(str){let h=5381;for(let i=0;i<str.length;i++)h=((h<<5)+h+str.charCodeAt(i))>>>0;return"djb2:"+h.toString(16)}
+async function hashPass(p){if(subtle){try{const d=await subtle.digest("SHA-256",new TextEncoder().encode("gv:"+p));return"s256:"+[...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,"0")).join("")}catch(e){}}return djb2("gv:"+p)}
+let KEY=null;
+async function importKey(b64){if(!subtle)return null;try{return await subtle.importKey("raw",b64d(b64),"AES-GCM",false,["encrypt","decrypt"])}catch(e){return null}}
+async function encPayload(dbObj,cfg){if(cfg.enc&&subtle){try{if(!KEY)KEY=await importKey(cfg.key);if(KEY){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await subtle.encrypt({name:"AES-GCM",iv},KEY,new TextEncoder().encode(JSON.stringify(dbObj)));return{e:1,iv:b64e(iv),ct:b64e(ct)}}}catch(e){}}return{e:0,db:dbObj}}
+async function decPayload(payload,cfg){if(!payload)return null;if(payload.e===0)return payload.db||null;if(payload.e===1&&subtle&&cfg.key){try{if(!KEY)KEY=await importKey(cfg.key);if(!KEY)return null;const pt=await subtle.decrypt({name:"AES-GCM",iv:b64d(payload.iv)},KEY,b64d(payload.ct));return JSON.parse(new TextDecoder().decode(pt))}catch(e){return null}}return null}
+
+function fetchT(url,opt={},ms=9000){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);return fetch(url,{...opt,signal:c.signal}).finally(()=>clearTimeout(t))}
+const PROVIDERS={
+  js:{name:"JSONStorage",base:"https://api.jsonstorage.net/v1/json",
+    async create(p){const r=await fetchT(this.base,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(p)});if(!r.ok)throw new Error("HTTP "+r.status);const j=await r.json();const id=(j.uri||"").split("/").pop();if(!id)throw new Error("No id");return id},
+    async get(id){const r=await fetchT(this.base+"/"+id,{headers:{Accept:"application/json"}});if(r.status===404)return null;if(!r.ok)throw new Error("HTTP "+r.status);return r.json()},
+    async put(id,p){const r=await fetchT(this.base+"/"+id,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(p)});if(!r.ok)throw new Error("HTTP "+r.status)}},
+  jb:{name:"JSONBlob",base:"https://jsonblob.com/api/jsonBlob",
+    async create(p){const r=await fetchT(this.base,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(p)});if(!r.ok)throw new Error("HTTP "+r.status);const loc=r.headers.get("Location")||"";const id=loc.split("/").pop();if(!id)throw new Error("No id");return id},
+    async get(id){const r=await fetchT(this.base+"/"+id,{headers:{Accept:"application/json"}});if(r.status===404)return null;if(!r.ok)throw new Error("HTTP "+r.status);return r.json()},
+    async put(id,p){const r=await fetchT(this.base+"/"+id,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(p)});if(!r.ok)throw new Error("HTTP "+r.status)}}
+};
+
+const DB_KEY="gv_db_v2",CFG_KEY="gv_cloud_v2",PREF_KEY="gv_sync_pref",ME_KEY="gv_me_v2",VIEWS_KEY="gv_views_v2";
+let S=null,CFG=LS.get(CFG_KEY),online=true,lastSync=null,failCount=0,pollTimer=null,pushing=false,pushQueued=false;
+let provisioning=false,provAttempts=0,provTimer=null,justLinked=false,DEFAULT_HASH=null;
+const SESS=()=>SS.get("gv_sess")==="1";
+let route="home",adminTab="overview";
+let F={q:"",status:"",verifiedOnly:false,selfOnly:false,needsCard:false,sort:"new"};
+let selected=new Set(),drawerId=null,drawerMode=null,undoStash=null,snackTimer=null;
+let viewPop={open:false,name:""},connectDraft="",studioSig="",studioSel=null;
+const BEN_ICONS={percent:"％",cake:"🎂",bolt:"⚡",star:"⭐",gift:"🎁"};
+const BEN_ACCENTS=["linear-gradient(120deg,#2fbf5f,#a3e635)","linear-gradient(120deg,#f5b02e,#ffd166)","linear-gradient(120deg,#4cc3ff,#2dd4bf)","linear-gradient(120deg,#f26bd8,#ffd166)","linear-gradient(120deg,#a3e635,#2dd4bf)","linear-gradient(120deg,#ffd166,#f26bd8)"];
+const DEFAULT_DESIGN={hue:142,finish:"aurora",radius:18,glow:55,logoScale:100,pattern:true,grain:true,barcode:true,nameCase:"upper",showStatus:true};
+const DEFAULT_TERMS="Membership is open to adults 18+ with a valid SA ID. Benefits apply to designated products only, are personal and non-transferable, and may be amended by management with 30 days' notice. Membership does not authorise any unlawful activity. Your details are stored securely (encrypted when cloud sync is on) and used only for membership administration (POPIA).";
+const syncPref=()=>LS.get(PREF_KEY)!==false;
+const hasCfg=()=>!!(CFG&&CFG.id&&CFG.p&&PROVIDERS[CFG.p]);
+const syncActive=()=>syncPref()&&hasCfg();
+function syncState(){if(!syncPref())return"off";if(!hasCfg())return"connecting";return online?"live":"offline"}
+
+function seed(){
+  const mk=(i,name,surname,dob,seq,cell,status,verified,card,created,source,dev)=>({id:"GV-1000"+String(i).padStart(2,"0"),name,surname,dob,idNumber:said(dob,seq),cellphone:cell,email:"",status,verified,cardIssued:card,cardReplaces:0,createdAt:created,updatedAt:created,source,device:dev,order:i,notes:""});
+  const M=(t,l)=>({type:t,label:l});
+  const members=[
+    mk(1,"Thabo","Mokoena","1990-04-12","5127","0723148890","Approved",true,true,"2026-01-14T09:20:00Z","self",M("mobile","Android phone · Chrome")),
+    mk(2,"Ayesha","Patel","1995-09-03","4482","0834561207","Approved",true,true,"2026-02-08T13:05:00Z","in-store",M("desktop","Counter capture")),
+    mk(3,"Sipho","Ndlovu","1988-01-27","5903","0612209478","Approved",true,true,"2026-03-19T16:40:00Z","self",M("mobile","iPhone / iPad · Safari")),
+    mk(4,"Lerato","van Wyk","1999-11-15","4066","0798831245","Pending",false,false,"2026-12-17T18:12:00Z","self",M("mobile","Android phone · Chrome")),
+    mk(5,"Johan","Botha","1979-06-08","5310","0827745519","Suspended",true,true,"2026-04-02T10:00:00Z","admin",M("desktop","Console")),
+    mk(6,"Naledi","Khumalo","2001-03-22","4728","0671120934","Approved",true,true,"2026-06-11T11:30:00Z","self",M("desktop","Windows PC · Chrome")),
+    mk(7,"Ryan","Naidoo","1993-07-30","5641","0715568823","Pending",false,false,"2026-12-19T07:45:00Z","self",M("mobile","iPhone / iPad · Safari")),
+    mk(8,"Zanele","Dlamini","1997-12-05","4399","0763302148","Approved",true,false,"2026-11-21T14:22:00Z","in-store",M("desktop","Counter capture")),
+    mk(9,"Marco","Ferreira","1985-02-14","5077","0845519306","Deactivated",true,true,"2026-02-25T09:10:00Z","admin",M("desktop","Console")),
+    mk(10,"Priya","Chetty","1992-08-19","4210","0609927431","Approved",true,true,"2026-05-06T15:55:00Z","self",M("mobile","Android phone · Samsung")),
+    mk(11,"Bongani","Zulu","1986-10-02","5822","0731184650","Approved",true,true,"2026-08-14T12:18:00Z","in-store",M("desktop","Counter capture")),
+    mk(12,"Emma","Fourie","2000-05-27","4515","0658843097","Approved",true,true,"2026-10-03T17:02:00Z","self",M("mobile","iPhone / iPad · Safari"))
+  ];
+  const benefits=[
+    {id:"b1",icon:"percent",value:"15%",title:"Member discount",desc:"On all designated products, every visit — subject to the approved programme terms.",active:true,updatedAt:now()},
+    {id:"b2",icon:"cake",value:"+10%",title:"Birthday month bonus",desc:"An extra 10% off during your birthday month. Stacks with your member discount.",active:true,updatedAt:now()},
+    {id:"b3",icon:"bolt",value:"FAST",title:"Priority service",desc:"Skip the queue at participating stores. Show your card at the counter.",active:true,updatedAt:now()},
+    {id:"b4",icon:"star",value:"VIP",title:"Members-only events",desc:"Early access to launches, tastings and member evenings. Invites by SMS.",active:true,updatedAt:now()}
+  ];
+  const act=[
+    {id:"a1",ts:"2026-12-19T07:45:00Z",type:"register",text:"Ryan Naidoo self-registered from an iPhone",memberId:"GV-100007"},
+    {id:"a2",ts:"2026-12-17T18:12:00Z",type:"register",text:"Lerato van Wyk self-registered from an Android phone",memberId:"GV-100004"},
+    {id:"a3",ts:"2026-11-21T14:30:00Z",type:"status",text:"Zanele Dlamini approved — awaiting card",memberId:"GV-100008"},
+    {id:"a4",ts:"2026-10-03T17:10:00Z",type:"card",text:"Card issued to Emma Fourie",memberId:"GV-100012"},
+    {id:"a5",ts:"2026-08-14T12:25:00Z",type:"verify",text:"Bongani Zulu verified in-store",memberId:"GV-100011"},
+    {id:"a6",ts:"2026-06-11T11:40:00Z",type:"status",text:"Naledi Khumalo approved",memberId:"GV-100006"},
+    {id:"a7",ts:"2026-04-02T10:05:00Z",type:"status",text:"Johan Botha suspended — programme terms",memberId:"GV-100005"},
+    {id:"a8",ts:"2026-01-14T09:30:00Z",type:"card",text:"Card issued to Thabo Mokoena",memberId:"GV-100001"}
+  ];
+  return{v:2,members,benefits,activity:act,tombstones:{},bTomb:{},settings:{passHash:null,terms:DEFAULT_TERMS,cardDesign:clone(DEFAULT_DESIGN),updatedAt:now()},meta:{createdAt:now(),updatedAt:now()}};
+}
+function saveLocal(){LS.set(DB_KEY,S)}
+function logAct(type,text,memberId){S.activity.unshift({id:"a"+Date.now()+Math.floor(Math.random()*999),ts:now(),type,text,memberId:memberId||null});S.activity=S.activity.slice(0,150)}
+function touch(){S.meta.updatedAt=now()}
+function persist(){touch();saveLocal();renderCurrent();queuePush()}
+
+function mergeDB(a,b){
+  if(!b)return a;const out=clone(a);
+  const byId={};out.members.forEach(m=>byId[m.id]=m);
+  (b.members||[]).forEach(m=>{const cur=byId[m.id];if(!cur||(m.updatedAt||"")>(cur.updatedAt||""))byId[m.id]=m});
+  out.tombstones={...(a.tombstones||{})};Object.entries(b.tombstones||{}).forEach(([id,ts])=>{if(!out.tombstones[id]||ts>out.tombstones[id])out.tombstones[id]=ts});
+  out.members=Object.values(byId).filter(m=>!(out.tombstones[m.id]&&out.tombstones[m.id]>=(m.updatedAt||"")));
+  const bb={};out.benefits.forEach(x=>bb[x.id]=x);
+  (b.benefits||[]).forEach(x=>{const cur=bb[x.id];if(!cur||(x.updatedAt||"")>(cur.updatedAt||""))bb[x.id]=x});
+  out.bTomb={...(a.bTomb||{})};Object.entries(b.bTomb||{}).forEach(([id,ts])=>{if(!out.bTomb[id]||ts>out.bTomb[id])out.bTomb[id]=ts});
+  out.benefits=Object.values(bb).filter(x=>!(out.bTomb[x.id]&&out.bTomb[x.id]>=(x.updatedAt||"")));
+  const acts={};[...(a.activity||[]),...(b.activity||[])].forEach(x=>acts[x.id]=x);
+  out.activity=Object.values(acts).sort((x,y)=>(y.ts||"").localeCompare(x.ts||"")).slice(0,150);
+  if((b.settings?.updatedAt||"")>(out.settings?.updatedAt||""))out.settings=clone(b.settings);
+  out.meta.updatedAt=(b.meta?.updatedAt||"")>(out.meta.updatedAt||"")?b.meta.updatedAt:out.meta.updatedAt;
+  return out;
+}
+
+function pillHTML(){
+  const st=syncState();
+  if(st==="off")return`<span class="pill" data-action="pill" title="Sync off on this device"><span class="dot"></span>Sync off</span>`;
+  if(st==="connecting")return`<span class="pill off" data-action="pill" title="Turning on cross-device sync…"><span class="dot"></span>Connecting…</span>`;
+  if(st==="offline")return`<span class="pill off" data-action="pill" title="Sync on, connection dropped — retrying"><span class="dot"></span>Offline</span>`;
+  return`<span class="pill live" data-action="pill" title="Live — last sync ${lastSync?relTime(lastSync):"just now"}"><span class="dot"></span>Live</span>`;
+}
+async function pull(){
+  if(!syncActive())return false;
+  try{
+    const payload=await PROVIDERS[CFG.p].get(CFG.id);
+    online=true;failCount=0;lastSync=now();
+    if(payload){
+      const remote=await decPayload(payload,CFG);
+      if(remote&&remote.members){
+        const before=new Set(S.members.map(m=>m.id));
+        const merged=mergeDB(S,remote);
+        if(JSON.stringify(merged)!==JSON.stringify(S)){
+          const fresh=merged.members.filter(m=>!before.has(m.id)&&m.source==="self"&&(Date.now()-new Date(m.createdAt).getTime())<15*60*1000);
+          S=merged;saveLocal();renderCurrent();
+          fresh.forEach(m=>toast(`🌿 <b>New sign-up:</b> ${esc(m.name)} ${esc(m.surname)} — from their ${esc(m.device?.type||"own device")}`,"info",5200));
+        }
+        updatePills();return true;
+      }
+    }
+    updatePills();return false;
+  }catch(e){online=false;failCount++;updatePills();return false}
+}
+async function doPush(){
+  if(!syncActive()||pushing)return;
+  pushing=true;
+  try{
+    const rp=await PROVIDERS[CFG.p].get(CFG.id).catch(()=>null);
+    if(rp){const remote=await decPayload(rp,CFG);if(remote&&remote.members)S=mergeDB(S,remote)}
+    await PROVIDERS[CFG.p].put(CFG.id,await encPayload(S,CFG));
+    online=true;failCount=0;lastSync=now();saveLocal();
+  }catch(e){online=false;failCount++}
+  pushing=false;updatePills();
+  if(pushQueued){pushQueued=false;doPush()}
+}
+const queuePush=debounce(()=>{if(!syncActive())return;if(pushing){pushQueued=true;return}doPush()},450);
+function schedulePoll(){clearTimeout(pollTimer);if(!syncActive())return;const delay=Math.min(60000,8000*Math.pow(2,Math.min(failCount,3)));pollTimer=setTimeout(async()=>{if(!document.hidden)await pull();schedulePoll()},delay)}
+async function syncNow(){
+  const st=syncState();
+  if(st==="off"){toast("Sync is off on this device — switch it on in Settings.","warn");if(SESS())nav("admin","settings");return}
+  if(st==="connecting"){toast("🌐 Still turning on sync — creating your club store…","info");return}
+  toast("↻ Syncing…","info",1400);await pull();renderCurrent();
+  toast(online?"✓ Up to date":"⚠ Couldn't reach the sync service — will retry",online?"ok":"warn");
+}
+async function ensureSync(){
+  if(!syncPref())return;
+  if(hasCfg()){await pull();schedulePoll();return}
+  if(provisioning)return;
+  provisioning=true;renderCurrent();renderNav();
+  try{
+    const canEnc=!!subtle;let key=null;
+    if(canEnc)key=b64e(crypto.getRandomValues(new Uint8Array(32)));
+    const payload=await encPayload(S,{enc:canEnc,key});
+    let p="js",id=null;
+    try{id=await PROVIDERS.js.create(payload)}catch(e){p="jb";id=await PROVIDERS.jb.create(payload)}
+    CFG={p,id,key,enc:canEnc};KEY=null;LS.set(CFG_KEY,CFG);
+    online=true;lastSync=now();failCount=0;provAttempts=0;
+    logAct("sync","Cross-device sync turned on automatically");touch();saveLocal();
+    schedulePoll();renderCurrent();renderNav();
+    toast("🌐 <b>Cross-device sync is ON.</b> Tap <b>🔗 Link devices</b> to get your join link and QR.","ok",6500);
+    burst(innerWidth/2,innerHeight/3);
+  }catch(e){
+    provAttempts++;online=false;
+    if(provAttempts===1)toast("⚠ Couldn't reach the sync service yet — retrying automatically. Everything keeps working on this device meanwhile.","warn",6000);
+    clearTimeout(provTimer);
+    provTimer=setTimeout(()=>{if(syncPref()&&!hasCfg())ensureSync()},Math.min(60000,5000*Math.pow(2,Math.min(provAttempts,4))));
+    renderCurrent();renderNav();
+  }
+  provisioning=false;
+}
+function clubCode(){return hasCfg()?CFG.id+"."+CFG.p+(CFG.key?"."+CFG.key:""):""}
+function joinLink(){return baseUrl()+"#/join"+(hasCfg()?"?c="+clubCode():"")}
+function adminLink(){return baseUrl()+"#/admin"+(hasCfg()?"?c="+clubCode():"")}
+function consumeCloudParam(c){const parts=c.split(".");if(parts.length<2||!PROVIDERS[parts[1]])return;CFG={id:parts[0],p:parts[1],key:parts[2]||null,enc:!!parts[2]};KEY=null;LS.set(CFG_KEY,CFG);LS.set(PREF_KEY,true);justLinked=true;history.replaceState(null,"",location.href.split("?")[0].split("#")[0]+location.hash.split("?")[0])}
+function updatePills(){$$("#navRoot .pill, #footSync .pill").forEach(p=>p.outerHTML=pillHTML());const fs=$("#footSync");if(fs&&!fs.querySelector(".pill"))fs.innerHTML=pillHTML()}
+
+const LEAFLET="M0 0 C4 -12 5.5 -26 0 -42 C-5.5 -26 -4 -12 0 0";
+function leafGroup(scale,fill){const angles=[-84,-56,-28,0,28,56,84],f=[.5,.72,.9,1,.9,.72,.5];let g="";angles.forEach((a,i)=>{g+=`<path d="${LEAFLET}" transform="rotate(${a}) scale(${f[i]})" fill="${fill}"/>`});return`<g transform="scale(${scale})">${g}<rect x="-1.1" y="0" width="2.2" height="13" rx="1" fill="${fill}"/></g>`}
+function brandSVG(size,id){return`<svg width="${size}" height="${size}" viewBox="-26 -46 52 62" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2fbf5f"/><stop offset="1" stop-color="#a3e635"/></linearGradient></defs><g>${leafGroup(1,`url(#${id})`)}</g></svg>`}
+const BRAND_HTML=id=>`<a class="brand" href="#/home">${brandSVG(34,"lg-"+id)}<b>Gud <i>Vybes</i></b></a>`;
+
+const STATUS_COLORS={Approved:"#3ddc84",Pending:"#f5b02e",Suspended:"#ff5d5d",Deactivated:"#9db4a4"};
+function cardSVG(m,d){
+  d={...DEFAULT_DESIGN,...(d||{})};
+  const h=+d.hue,c1=`hsl(${h},68%,44%)`,c2=`hsl(${(h+42)%360},85%,62%)`,c3=`hsl(${(h+330)%360},55%,22%)`;
+  const fin={matte:`<linearGradient id="cbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c3}"/><stop offset="1" stop-color="#0b120d"/></linearGradient>`,
+    aurora:`<linearGradient id="cbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset=".55" stop-color="${c3}"/><stop offset="1" stop-color="#0a0f0b"/></linearGradient>`,
+    metallic:`<linearGradient id="cbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c3}"/><stop offset=".35" stop-color="${c1}"/><stop offset=".5" stop-color="${c2}"/><stop offset=".65" stop-color="${c1}"/><stop offset="1" stop-color="#0a0f0b"/></linearGradient>`,
+    midnight:`<linearGradient id="cbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1016"/><stop offset=".6" stop-color="#101d2b"/><stop offset="1" stop-color="#0a0f0b"/></linearGradient>`}[d.finish]||"";
+  const glowStd=(+d.glow/100*9).toFixed(1);
+  const name=m.name+" "+m.surname,dispName=d.nameCase==="upper"?name.toUpperCase():name;
+  const stCol=STATUS_COLORS[m.status]||"#9db4a4";
+  const valid=new Date(m.createdAt||Date.now());valid.setFullYear(valid.getFullYear()+1);
+  let bars="";
+  if(d.barcode){let x=26;const s=(m.id||"GV-000000").repeat(4);for(let i=0;i<44&&x<214;i++){const w=(s.charCodeAt(i)%3)+1,gap=(s.charCodeAt(i+1)%2)+1;bars+=`<rect x="${x}" y="230" width="${w}" height="16" fill="${c2}" opacity=".85"/>`;x+=w+gap}}
+  const statusCol=d.showStatus?
+    `<text x="26" y="196" font-size="8" letter-spacing="2" fill="#9db4a4" font-family="Arial">STATUS</text><rect x="26" y="202" width="${m.status.length*7.2+18}" height="18" rx="9" fill="${stCol}" opacity=".16"/><rect x="26" y="202" width="${m.status.length*7.2+18}" height="18" rx="9" fill="none" stroke="${stCol}" stroke-opacity=".55"/><text x="35" y="214.5" font-size="10" font-weight="bold" fill="${stCol}" font-family="Arial">${m.status.toUpperCase()}</text>`:
+    `<text x="26" y="196" font-size="8" letter-spacing="2" fill="#9db4a4" font-family="Arial">TIER</text><text x="26" y="215" font-size="12" font-weight="bold" fill="${c2}" font-family="Arial">LEAF 🌿</text>`;
+  return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 264" role="img" aria-label="Gud Vybes membership card">
+  <defs>${fin}<linearGradient id="clg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient>
+  <filter id="cglow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="0" stdDeviation="${glowStd}" flood-color="${c2}" flood-opacity=".7"/></filter>
+  ${d.grain?`<filter id="cgrain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.05 0"/></filter>`:""}</defs>
+  <rect x="8" y="8" width="404" height="248" rx="${+d.radius}" fill="url(#cbg)" filter="url(#cglow)"/>
+  <rect x="8" y="8" width="404" height="248" rx="${+d.radius}" fill="none" stroke="${c2}" stroke-opacity=".6" stroke-width="1.4"/>
+  ${d.pattern?`<g transform="translate(348,190) scale(3.1)" opacity=".09">${leafGroup(1,c2)}</g>`:""}
+  ${d.grain?`<rect x="8" y="8" width="404" height="248" rx="${+d.radius}" filter="url(#cgrain)"/>`:""}
+  <g transform="translate(40,62) scale(${(+d.logoScale/100)*0.62})">${leafGroup(1,"url(#clg)")}</g>
+  <text x="72" y="40" font-family="Arial, sans-serif" font-weight="bold" font-size="16" letter-spacing="3" fill="#ecf7ee">GUD VYBES</text>
+  <text x="72" y="54" font-family="Arial" font-size="8" letter-spacing="2.5" fill="#9db4a4">PRIVATE MEMBERS CLUB · 18+</text>
+  <rect x="330" y="26" width="66" height="20" rx="10" fill="${c2}" opacity=".15"/>
+  <text x="363" y="39.5" font-family="Arial" font-size="9" font-weight="bold" letter-spacing="1.5" fill="${c2}" text-anchor="middle">MEMBER</text>
+  <text x="26" y="112" font-family="Arial, sans-serif" font-weight="bold" font-size="27" letter-spacing="4" fill="${c2}">${esc(m.id||"GV-000000")}</text>
+  <text x="26" y="150" font-family="Arial, sans-serif" font-weight="bold" font-size="19" fill="#ecf7ee">${esc(dispName)}</text>
+  <line x1="26" y1="168" x2="394" y2="168" stroke="${c2}" stroke-opacity=".25"/>
+  ${statusCol}
+  <text x="196" y="196" font-size="8" letter-spacing="2" fill="#9db4a4" font-family="Arial">ISSUED</text>
+  <text x="196" y="215" font-size="12" font-weight="bold" fill="#ecf7ee" font-family="Arial">${fmtDate(m.createdAt)}</text>
+  <text x="300" y="196" font-size="8" letter-spacing="2" fill="#9db4a4" font-family="Arial">VALID THRU</text>
+  <text x="300" y="215" font-size="12" font-weight="bold" fill="#ecf7ee" font-family="Arial">${fmtDate(valid)}</text>
+  ${bars}
+  <text x="394" y="243" font-size="9" letter-spacing="1" fill="#9db4a4" font-family="Arial" text-anchor="end">${esc(m.id||"")}</text>
+  ${m.status==="Pending"?`<text x="210" y="140" font-family="Arial" font-weight="bold" font-size="24" fill="#f5b02e" opacity=".08" text-anchor="middle" transform="rotate(-14 210 132)">AWAITING VERIFICATION</text>`:""}</svg>`;
+}
+function exportCardPNG(m,d){
+  try{
+    const svg=cardSVG(m,d),blob=new Blob([svg],{type:"image/svg+xml"}),url=URL.createObjectURL(blob),img=new Image();
+    img.onload=()=>{try{const pad=36,scale=2,cv=document.createElement("canvas");cv.width=(420+pad*2)*scale;cv.height=(264+pad*2)*scale;const ctx=cv.getContext("2d");ctx.scale(scale,scale);ctx.drawImage(img,pad,pad,420,264);cv.toBlob(b=>{if(b)download("GudVybes-"+m.id+".png",b,"image/png");else toast("⚠ Export failed","err")},"image/png")}catch(e){toast("⚠ Export failed in this browser","err")}URL.revokeObjectURL(url)};
+    img.onerror=()=>{toast("⚠ Export failed","err");URL.revokeObjectURL(url)};img.src=url;
+  }catch(e){toast("⚠ Export failed","err")}
+}
+
+function validateMember(v,{consent=false}={}){
+  const errs={};
+  if(!v.name||v.name.trim().length<2)errs.name="Please enter your name.";
+  if(!v.surname||v.surname.trim().length<2)errs.surname="Please enter your surname.";
+  if(!v.dob)errs.dob="Date of birth is required.";else if(age(v.dob)<18)errs.dob="Members must be 18 or older.";
+  const id=(v.idNumber||"").trim();
+  if(!/^\d{13}$/.test(id))errs.idNumber="ID number must be exactly 13 digits.";
+  else if(!luhnValid(id))errs.idNumber="This ID number is not valid — please check it.";
+  else if(v.dob&&idDob(id)!==v.dob)errs.idNumber="ID number doesn't match the date of birth.";
+  const cell=normCell(v.cellphone);
+  if(!validCell(cell))errs.cellphone="Enter a valid SA cellphone number, e.g. 072 314 8890.";
+  if(v.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email))errs.email="That email doesn't look right.";
+  if(consent&&!v.consent)errs.consent="Please accept the programme terms to continue.";
+  return{errs,cell,id};
+}
+async function tryLogin(user,pass){return user==="admin"&&(await hashPass(pass))===S.settings.passHash}
+
+function nav(r,t){location.hash="#/"+r+(t?"?t="+t:"")}
+function parseHash(){const h=location.hash.replace(/^#\/?/,"");const[path,qs]=h.split("?");const params=new URLSearchParams(qs||"");if(params.get("c"))consumeCloudParam(params.get("c"));route=path||"home";adminTab=params.get("t")||adminTab||"overview"}
+function renderNav(){
+  const root=$("#navRoot");
+  if(route==="admin"&&SESS()){
+    root.innerHTML=`${BRAND_HTML("a")}<div class="navright">${pillHTML()}<button class="linkbtn" data-action="link-panel">🔗<span>Link devices</span></button><a class="btn ghost sm nav-view" href="#/home">View site</a><button class="btn soft sm" data-action="logout">Logout</button></div>`;
+  }else{
+    root.innerHTML=`${BRAND_HTML("p")}<nav class="navlinks" id="navLinks"><a href="#/home" data-sec="home">Home</a><a href="#/benefits" data-sec="benefits">Benefits</a><a href="#/join" data-sec="join">Join</a><a href="#/status" data-sec="status">My status</a></nav><div class="navright">${pillHTML()}<button class="linkbtn" data-action="link-panel">🔗<span>Link device</span></button><a class="btn sm nav-cta" href="#/join">Join the club</a><a class="btn ghost sm nav-view" href="#/admin">Admin</a><button class="burger" data-action="burger" aria-label="Menu">☰</button></div>`;
+    $$("#navLinks a").forEach(a=>a.classList.toggle("active",a.dataset.sec===route));
+  }
+}
+function renderRoute(){
+  parseHash();
+  const isAdminRoute=route==="admin";
+  $("#publicView").style.display=isAdminRoute?"none":"";
+  $("#siteFooter").style.display=isAdminRoute?"none":"";
+  $("#loginView").style.display=(isAdminRoute&&!SESS())?"":"none";
+  $("#adminView").style.display=(isAdminRoute&&SESS())?"":"none";
+  renderNav();
+  if(isAdminRoute&&SESS())renderTab(adminTab);
+  else if(isAdminRoute){$("#loginBrand").innerHTML=BRAND_HTML("l");$("#loginHint").style.display=(S.settings.passHash===DEFAULT_HASH)?"":"none"}
+  else{
+    renderPublicDynamic();
+    const target={home:"sec-home",benefits:"sec-benefits",join:"sec-join",status:"sec-status"}[route];
+    requestAnimationFrame(()=>{if(route==="home")scrollTo({top:0,behavior:"auto"});else if(target)document.getElementById(target)?.scrollIntoView({behavior:reducedMotion?"auto":"smooth"})});
+    if(route==="status")renderMePanel();
+  }
+  observeReveals();
+}
+window.addEventListener("hashchange",renderRoute);
+
+function hostWarning(){
+  if(HOSTED)return"";
+  return`<div class="hostwarn"><b>⚠ This page is opened from a file, not the web</b>
+    <div style="margin-top:6px">The link below points at this computer's file path, so it won't open on another phone. Two ways to connect other devices:</div>
+    <ol>
+      <li><b>Put this file online</b> (drag <code>index.html</code> into Netlify Drop, or use GitHub Pages / Cloudflare Pages). Then your join link and QR work on any phone.</li>
+      <li><b>Or use the pairing code</b> below: send this same page file to the other device, open it, tap <b>🔗 Link device</b> and paste the code. Both devices then share one club database.</li>
+    </ol></div>`;
+}
+function connectSection(){
+  return`<div class="lsec" data-connect><h4>🔗 Link this device to an existing club</h4>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><input class="connectInput" style="flex:1;min-width:200px" placeholder="Paste the club link or pairing code…" value="${esc(connectDraft)}"/><button class="btn soft sm" data-action="sync-connect" style="flex:none">Link device</button></div>
+    <p class="terms-note" style="margin-top:8px">Use this on your second laptop or staff phone. Copy the <b>admin link</b> or <b>pairing code</b> from your main console and paste it here.</p></div>`;
+}
+function linkSections(){
+  const st=syncState();
+  if(!hasCfg()){
+    return`<div style="display:flex;gap:12px;align-items:center;margin-bottom:14px"><span class="spin"></span><p style="margin:0;color:var(--muted);font-size:13.5px">${st==="off"?"Sync is off on this device. Turn it on to create your club link.":"Creating your club's private store — your link appears here in a moment."}</p></div>
+      ${st==="off"?`<button class="btn block" data-action="sync-on" style="margin-bottom:16px">🌐 Turn cross-device sync on</button>`:""}
+      ${hostWarning()}${connectSection()}`;
+  }
+  const jl=joinLink(),al=adminLink(),code=clubCode();
+  return`
+    <div class="lsec"><h4>📱 Member join link — customers scan or open this</h4>
+      <div class="urlbox"><code>${esc(jl)}</code><button class="btn xs" data-action="copy-join">Copy</button></div>
+      <div style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-top:14px">
+        <div class="qr-tile"><img alt="Scan to join Gud Vybes" src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(jl)}" onerror="this.parentElement.innerHTML='<span style=&quot;color:#333;font-size:11px;text-align:center;padding:8px&quot;>QR needs internet — use the link</span>'"/></div>
+        <div style="display:flex;flex-direction:column;gap:8px;flex:1;min-width:170px">
+          <button class="btn sm" data-action="print-poster">🖨 Print QR poster</button>
+          <button class="btn soft sm" data-action="open-join">↗ Open join page</button>
+          <button class="btn soft sm" data-action="sync-now">↻ Sync now</button>
+        </div>
+      </div>
+    </div>
+    <div class="lsec"><h4>🔑 Admin link — your own staff devices</h4>
+      <div class="urlbox"><code>${esc(al)}</code><button class="btn xs" data-action="copy-admin">Copy</button></div>
+      <p class="terms-note" style="margin-top:8px">Opening this on another device links it to the same database and opens the staff console.</p>
+    </div>
+    <div class="lsec"><h4>🧩 Pairing code — works even without hosting</h4>
+      <div class="codebox">${esc(code)}</div>
+      <div style="margin-top:8px"><button class="btn soft sm" data-action="copy-code">📋 Copy pairing code</button></div>
+    </div>
+    ${hostWarning()}
+    ${connectSection()}
+    <div class="kv"><span>Status</span><b>${online?"🟢 Live":"🟠 Offline — retrying"}</b></div>
+    <div class="kv"><span>Service</span><b>${PROVIDERS[CFG.p].name}</b></div>
+    <div class="kv"><span>Encryption</span><b>${CFG.enc?"🔒 AES-256-GCM":"Plain (no browser crypto)"}</b></div>
+    <div class="kv"><span>Last sync</span><b>${lastSync?relTime(lastSync):"—"}</b></div>`;
+}
+function openLinkPanel(){renderLinkPanel();$("#linkBack").classList.add("show");$("#linkPanel").classList.add("show");document.body.classList.add("locked")}
+function closeLinkPanel(){$("#linkBack").classList.remove("show");$("#linkPanel").classList.remove("show");if(!$("#drawer").classList.contains("show"))document.body.classList.remove("locked")}
+function renderLinkPanel(){if($("#linkPanel").classList.contains("show")||!$("#linkBody").innerHTML)$("#linkBody").innerHTML=linkSections()}
+
+function renderPublicDynamic(){
+  $("#statMembersPub").textContent=S.members.filter(m=>m.status==="Approved").length;
+  const disc=S.benefits.find(b=>b.active&&b.icon==="percent");
+  $("#statDiscountPub").textContent=disc?disc.value:"15%";
+  $("#benefitGrid").innerHTML=S.benefits.filter(b=>b.active).map((b,i)=>`<div class="card ben reveal" style="--d:${i*0.07}s;--acc:${BEN_ACCENTS[i%BEN_ACCENTS.length]}"><span class="ic">${BEN_ICONS[b.icon]||"🎁"}</span><div class="val">${esc(b.value)}</div><h3>${esc(b.title)}</h3><p>${esc(b.desc)}</p></div>`).join("")||`<div class="card">Benefits are being updated — check back soon.</div>`;
+  $("#benefitTerms").textContent="* "+S.settings.terms;
+  $("#footerTerms").textContent=S.settings.terms;
+  const me=LS.get(ME_KEY),meM=me&&S.members.find(m=>m.id===me.id);
+  $("#heroCard").innerHTML=cardSVG(meM||{id:"GV-240117",name:"Your",surname:"Name",status:"Approved",createdAt:now()},S.settings.cardDesign);
+  const st=syncState();
+  $("#joinSyncNote").innerHTML=st==="live"?"🟢 Connected live to the club — your registration reaches staff instantly."
+    :st==="connecting"?"🟠 Linking to the club… your registration is saved here and syncs automatically once connected."
+    :st==="offline"?"🟠 Offline right now — saved on this device, syncs automatically when you're back online."
+    :"ℹ️ Sync is off on this device. Tap <b>🔗 Link device</b> and paste the club code from staff.";
+  const fs=$("#footSync");if(fs)fs.innerHTML=pillHTML();
+  observeReveals();
+}
+function statusTimeline(m){
+  const steps=[["Registered",true],["ID verified",m.verified],["Approved",m.status==="Approved"],["Card issued",m.cardIssued]];
+  let html="",reached=true;
+  steps.forEach(([label,done],i)=>{const cls=done?"done":(reached?"now":"");if(!done)reached=false;html+=`<span class="tstep ${cls}">${done?"✓":i+1} ${label}</span>`});
+  if(m.status==="Suspended")html+=`<span class="tstep" style="color:var(--red);border-color:rgba(255,93,93,.45)">⛔ Suspended — contact staff</span>`;
+  if(m.status==="Deactivated")html+=`<span class="tstep" style="color:var(--muted)">🚫 Deactivated</span>`;
+  return html;
+}
+function renderMePanel(){
+  const wrap=$("#mePanel"),me=LS.get(ME_KEY);
+  if(!me){wrap.innerHTML="";return}
+  const m=S.members.find(x=>x.id===me.id);
+  if(!m){wrap.innerHTML=`<div class="me-banner"><span>Membership <b>${esc(me.id)}</b> was removed. Please speak to staff in-store.</span><button class="btn ghost xs" data-action="me-clear">Forget</button></div>`;return}
+  wrap.innerHTML=`<div class="me-banner"><span>👋 Welcome back, <b>${esc(m.name)}</b> — <b>${esc(m.id)}</b></span><span class="badge b-${m.status}">${m.status}</span><span style="display:flex;gap:8px"><button class="btn soft xs" data-action="me-refresh">↻ Refresh</button><button class="btn ghost xs" data-action="me-clear">Not you?</button></span></div>`;
+  showStatusResult(m);
+}
+function showStatusResult(m){
+  $("#statusResult").innerHTML=`<div class="card glow" style="text-align:center"><div class="mini-card" style="display:flex;justify-content:center">${cardSVG(m,S.settings.cardDesign)}</div><div class="timeline" style="justify-content:center;margin-top:16px">${statusTimeline(m)}</div><p style="color:var(--muted);font-size:13px;margin:0">${m.status==="Approved"?"🎉 You're an active member — show this card in-store to enjoy your benefits.":m.status==="Pending"?"🕐 Bring your ID in-store so staff can verify and approve you.":m.status==="Suspended"?"⛔ Your membership is suspended. Please speak to staff.":"🚫 This membership is deactivated."}</p></div>`;
+}
+
+function countUp(el,to){if(el.dataset.last===String(to))return;el.dataset.last=to;if(reducedMotion){el.textContent=to;return}const t0=performance.now(),dur=650;const step=t=>{const p=Math.min(1,(t-t0)/dur);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+function renderOverview(){
+  const ms=S.members,c=s=>ms.filter(m=>m.status===s).length;
+  const month=new Date().toISOString().slice(0,7);
+  const newMonth=ms.filter(m=>(m.createdAt||"").slice(0,7)===month).length;
+  const self=ms.filter(m=>m.source==="self").length,cards=ms.filter(m=>m.cardIssued).length;
+  const st=syncState();
+  $("#ovLink").innerHTML=hasCfg()
+    ?`<div class="linkcard"><h3>🔗 Your club link <span class="badge b-Approved" style="font-size:10px">${online?"LIVE":"OFFLINE"}</span></h3>
+       <p style="color:var(--muted);font-size:13px;margin:6px 0 0">Send this to members, or print the QR for your counter. Anyone who opens it registers straight into this console.</p>
+       <div class="urlbox"><code>${esc(joinLink())}</code><button class="btn xs" data-action="copy-join">Copy</button></div>
+       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn info sm" data-action="link-panel">🔗 All links &amp; pairing code</button><button class="btn warn sm" data-action="print-poster">🖨 QR poster</button><button class="btn soft sm" data-action="copy-admin">🔑 Copy admin link</button></div>
+       ${hostWarning()}</div>`
+    :`<div class="linkcard"><h3>🔗 Your club link</h3><div style="display:flex;gap:12px;align-items:center;margin-top:10px">${st==="off"?"":'<span class="spin"></span>'}<p style="margin:0;color:var(--muted);font-size:13.5px">${st==="off"?"Sync is off — turn it on to create your club link.":"Creating your club's private store… your link appears here automatically."}</p></div>${st==="off"?`<button class="btn sm" data-action="sync-on" style="margin-top:12px">🌐 Turn sync on</button>`:""}</div>`;
+  $("#ovBanner").innerHTML=st==="live"
+    ?`<div class="banner liveb"><div><b>🌐 Cross-device sync is ON</b><p>Members registering on their own phones appear here within seconds.</p></div><button class="btn soft sm" data-action="sync-now">↻ Sync now</button></div>`
+    :st==="connecting"?`<div class="banner warnb"><div style="display:flex;gap:12px;align-items:center"><span class="spin"></span><div><b>🌐 Turning on cross-device sync…</b><p>Keep working — it activates in the background.</p></div></div></div>`
+    :st==="offline"?`<div class="banner warnb"><div><b>🟠 Sync is ON but offline</b><p>Retrying automatically. Registrations queue on each device and merge when back online.</p></div><button class="btn soft sm" data-action="sync-now">↻ Retry now</button></div>`
+    :`<div class="banner warnb"><div><b>⏸ Cross-device sync is off on this device</b><p>Turn it on so customers can register from their own phones.</p></div><button class="btn" data-action="sync-on">🌐 Turn sync on</button></div>`;
+  const stats=[["Total members",ms.length],["Approved",c("Approved")],["Pending review",c("Pending")],["Self sign-ups 📱",self],["Cards issued",cards],["New this month",newMonth,"+"+newMonth]];
+  $("#ovStats").innerHTML=stats.map(([l,v,d],i)=>`<div class="card stat reveal" style="--d:${i*0.05}s"><b data-count="${v}">0</b><span>${l}</span>${d?`<span class="delta">▲ ${d} this month</span>`:""}</div>`).join("");
+  $$("#ovStats [data-count]").forEach(el=>countUp(el,+el.dataset.count));
+  renderDonut(c,ms.length);renderBars();renderSources();renderFeed();observeReveals();
+}
+function renderDonut(c,total){
+  const data=[["Approved",c("Approved"),"#2fbf5f"],["Pending",c("Pending"),"#f5b02e"],["Suspended",c("Suspended"),"#ff5d5d"],["Deactivated",c("Deactivated"),"#66806f"]];
+  const r=54,C=2*Math.PI*r;let acc=0;
+  const segs=data.map(([l,v,col])=>{const len=total?v/total*C:0;const s=`<circle r="${r}" cx="80" cy="80" fill="none" stroke="${col}" stroke-width="20" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-acc}"/>`;acc+=len;return s}).join("");
+  $("#donutChart").innerHTML=`<svg width="160" height="160" viewBox="0 0 160 160"><g transform="rotate(-90 80 80)">${segs}</g><text x="80" y="76" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="28" fill="#ecf7ee">${total}</text><text x="80" y="94" text-anchor="middle" font-size="10" fill="#9db4a4">MEMBERS</text></svg>`;
+  $("#donutLegend").innerHTML=data.map(([l,v,col])=>`<div class="li"><span class="sw" style="background:${col}"></span>${l}<b>${v}</b><small>${total?Math.round(v/total*100):0}%</small></div>`).join("");
+}
+function renderBars(){
+  const months=[],d=new Date();d.setDate(1);
+  for(let i=11;i>=0;i--){const x=new Date(d.getFullYear(),d.getMonth()-i,1);months.push({key:x.toISOString().slice(0,7),label:x.toLocaleDateString("en",{month:"short"})})}
+  const counts=months.map(m=>S.members.filter(x=>(x.createdAt||"").slice(0,7)===m.key).length);
+  const max=Math.max(1,...counts),W=560,H=210,pad=26,bw=(W-pad*2)/12;
+  const bars=months.map((m,i)=>{const h=counts[i]/max*(H-70),x=pad+i*bw+bw*0.22,y=H-40-h,cur=i===11;
+    return`<rect x="${x}" y="${y}" width="${bw*0.56}" height="${Math.max(h,2)}" rx="5" fill="${cur?"#a3e635":"url(#barg)"}"/><text x="${x+bw*0.28}" y="${y-7}" text-anchor="middle" font-size="11" font-weight="700" fill="${cur?"#a3e635":"#9db4a4"}">${counts[i]}</text><text x="${x+bw*0.28}" y="${H-22}" text-anchor="middle" font-size="10" fill="${cur?"#a3e635":"#66806f"}">${m.label}</text>`}).join("");
+  $("#barsChart").innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto"><defs><linearGradient id="barg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#14532d"/><stop offset="1" stop-color="#2fbf5f"/></linearGradient></defs><line x1="${pad}" y1="${H-40}" x2="${W-pad}" y2="${H-40}" stroke="#1c2f22"/>${bars}</svg>`;
+}
+function renderSources(){
+  const ms=S.members;
+  const rows=[["📱 Self — phone",ms.filter(m=>m.source==="self"&&m.device?.type==="mobile").length,"#a3e635"],["💻 Self — computer",ms.filter(m=>m.source==="self"&&m.device?.type!=="mobile").length,"#4cc3ff"],["📄 Paper form (in-store)",ms.filter(m=>m.source==="in-store").length,"#f5b02e"],["⌨ Staff console",ms.filter(m=>m.source==="admin").length,"#f26bd8"]];
+  const max=Math.max(1,...rows.map(r=>r[1]));
+  $("#srcChart").innerHTML=rows.map(([l,v,col])=>`<div style="margin-bottom:13px"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px"><span>${l}</span><b style="font-family:var(--disp);color:${col}">${v}</b></div><div style="height:10px;background:var(--bg1);border-radius:99px;border:1px solid var(--line)"><div style="height:100%;width:${v/max*100}%;background:${col};border-radius:99px;box-shadow:0 0 12px ${col}55;transition:width .6s"></div></div></div>`).join("");
+}
+const ACT_ICONS={register:"🌿",status:"🔁",verify:"✅",card:"💳",edit:"✏️",delete:"🗑",restore:"↩️",benefit:"🎁",sync:"🌐"};
+function renderFeed(){$("#activityList").innerHTML=S.activity.slice(0,14).map(a=>`<div class="fi"><span class="ic">${ACT_ICONS[a.type]||"•"}</span><div><p>${esc(a.text)}</p><time>${relTime(a.ts)}</time></div></div>`).join("")||`<p style="color:var(--faint);font-size:13px">No activity yet.</p>`}
+
+function filteredMembers(){
+  let list=[...S.members];const q=F.q.toLowerCase().replace(/\s/g,"");
+  if(q)list=list.filter(m=>(m.id+m.name+m.surname+m.cellphone+m.idNumber).toLowerCase().replace(/\s/g,"").includes(q));
+  if(F.status)list=list.filter(m=>m.status===F.status);
+  if(F.verifiedOnly)list=list.filter(m=>m.verified);
+  if(F.selfOnly)list=list.filter(m=>m.source==="self");
+  if(F.needsCard)list=list.filter(m=>!m.cardIssued);
+  const sorters={new:(a,b)=>(b.createdAt||"").localeCompare(a.createdAt||""),old:(a,b)=>(a.createdAt||"").localeCompare(b.createdAt||""),name:(a,b)=>(a.name+a.surname).localeCompare(b.name+b.surname),status:(a,b)=>a.status.localeCompare(b.status)||(b.createdAt||"").localeCompare(a.createdAt||""),custom:(a,b)=>(a.order??0)-(b.order??0)};
+  list.sort(sorters[F.sort]||sorters.new);return list;
+}
+function srcBadge(m){if(m.source==="self")return`<span class="src" title="${esc(m.device?.label||"Own device")}">${m.device?.type==="mobile"?"📱":"💻"} Self · ${m.device?.type==="mobile"?"phone":m.device?.type==="tablet"?"tablet":"computer"}</span>`;if(m.source==="in-store")return`<span class="src">📄 Paper form</span>`;return`<span class="src">⌨ Staff</span>`}
+function renderRows(){
+  const list=filteredMembers(),custom=F.sort==="custom";
+  $("#mRows").innerHTML=!list.length
+    ?`<div class="empty"><div class="big">🌿</div><b>No members match</b><p style="font-size:13px">Clear the filters, or share your join link so members can register from their phones.</p><button class="btn soft sm" data-action="clear-filters">Clear filters</button></div>`
+    :list.map(m=>`<div class="mrow data ${selected.has(m.id)?"sel":""}" data-id="${m.id}" ${custom?'draggable="true"':""} data-action="member-open">
+      <span class="c-chk"><input type="checkbox" ${selected.has(m.id)?"checked":""} data-action="row-check" data-id="${m.id}" aria-label="Select ${esc(m.name)}"/></span>
+      <span class="c-drag drag-h">${custom?`<span class="movebtns"><button data-action="move-up" data-id="${m.id}" title="Move up">▲</button><button data-action="move-down" data-id="${m.id}" title="Move down">▼</button></span>`:"⋮⋮"}</span>
+      <span class="c-id id">${esc(m.id)}</span>
+      <span class="who"><b>${esc(m.name)} ${esc(m.surname)}</b><span>${fmtCell(esc(m.cellphone))}</span></span>
+      <span class="c-joined" style="color:var(--muted);font-size:12.5px">${relTime(m.createdAt)}</span>
+      <span class="c-src">${srcBadge(m)}</span>
+      <span class="c-status"><span class="badge b-${m.status}">${m.status}</span></span>
+      <span class="c-ver">${m.verified?"✅":"⏳"}</span>
+      <span class="c-card">${m.cardIssued?"💳":"—"}</span>
+      <span class="c-chev chev">›</span>
+      <span class="c-meta">${esc(m.id)} · ${relTime(m.createdAt)} · ${m.verified?"verified":"unverified"}${m.cardIssued?" · card ✓":""}</span>
+    </div>`).join("");
+  const st=syncState();
+  $("#mCount").textContent=`Showing ${list.length} of ${S.members.length} members · ${st==="live"?"🟢 live sync":st==="connecting"?"🟠 turning on sync…":st==="offline"?"🟠 offline, retrying":"sync off"}`;
+  $$("#chipRow .chip").forEach(ch=>{if(ch.dataset.status!==undefined)ch.classList.toggle("on",ch.dataset.status===F.status);else ch.classList.toggle("on",!!F[ch.dataset.t])});
+  $("#checkAll").checked=list.length>0&&list.every(m=>selected.has(m.id));
+  renderBulkBar();renderViews();
+}
+function renderBulkBar(){
+  const bar=$("#bulkBar"),n=selected.size;bar.classList.toggle("show",n>0);
+  bar.innerHTML=!n?"":`<span class="cnt">${n} selected</span><button class="btn xs" data-action="bulk-approve">✅ Approve</button><button class="btn warn xs" data-action="bulk-suspend">⛔ Suspend</button><button class="btn soft xs" data-action="bulk-deactivate">🚫 Deactivate</button><button class="btn info xs" data-action="bulk-verify">✓ Verify</button><button class="btn soft xs" data-action="bulk-card">💳 Issue cards</button><button class="btn soft xs" data-action="bulk-export">⬇ CSV</button><button class="btn danger xs" data-action="bulk-delete">🗑 Delete</button><button class="btn ghost xs" data-action="bulk-clear">✕</button>`;
+}
+function bulkApply(fn,label){const ids=[...selected];let n=0;ids.forEach(id=>{const m=S.members.find(x=>x.id===id);if(m){fn(m);m.updatedAt=now();n++}});if(n){logAct("status",`Bulk: ${n} member${n>1?"s":""} ${label}`);selected.clear();persist();toast(`✓ ${n} member${n>1?"s":""} ${label}`)}}
+function getViews(){return LS.get(VIEWS_KEY)||[{name:"🕐 Pending review",f:{status:"Pending",sort:"new"}},{name:"📱 Self sign-ups",f:{selfOnly:true,sort:"new"}},{name:"💳 Needs card",f:{needsCard:true,status:"Approved",sort:"new"}}]}
+function renderViews(){
+  const views=getViews();
+  $("#viewsRow").innerHTML=`<span style="font-size:12px;color:var(--faint);font-weight:600">Saved views:</span>`+views.map((v,i)=>`<span class="view-chip" data-action="view-apply" data-i="${i}">${esc(v.name)}<button data-action="view-del" data-i="${i}" aria-label="Delete view">✕</button></span>`).join("")+
+  `<button class="chip" style="padding:5px 12px;font-size:12px" data-action="view-save-open">＋ Save current</button><span id="viewSavePop" style="display:${viewPop.open?"inline-flex":"none"};gap:6px;align-items:center"><input id="viewName" placeholder="View name" value="${esc(viewPop.name)}" style="width:150px;padding:6px 10px;font-size:12.5px"/><button class="btn xs" data-action="view-save">Save</button><button class="btn ghost xs" data-action="view-save-cancel">✕</button></span>`;
+}
+function applyView(v){F={q:"",status:"",verifiedOnly:false,selfOnly:false,needsCard:false,sort:"new",...v.f};$("#mSearch").value=F.q;$("#mSort").value=F.sort;renderRows()}
+
+function openDrawer(id,mode){
+  drawerId=id;drawerMode=mode||"view";
+  const m=id?S.members.find(x=>x.id===id):null;
+  if(mode!=="new"&&!m)return;
+  const isNew=mode==="new";
+  $("#drawerHead").innerHTML=`<div class="avatar">${isNew?"＋":esc((m.name[0]||"")+(m.surname[0]||""))}</div><div><h3 style="font-size:17px">${isNew?"Register new member":esc(m.name+" "+m.surname)}</h3><div style="font-size:12px;color:var(--faint)">${isNew?"Paper form / staff capture":esc(m.id)+" · joined "+fmtDate(m.createdAt)}</div></div>${!isNew?`<span class="badge b-${m.status}" style="margin-left:6px">${m.status}</span>`:""}<button class="x" data-action="drawer-close" aria-label="Close">✕</button>`;
+  const v=isNew?{name:"",surname:"",dob:"",idNumber:"",cellphone:"",email:"",notes:""}:m;
+  $("#drawerBody").innerHTML=`
+    ${!isNew?`<div class="dsec"><h4>Registration source</h4><div class="meta-grid"><div class="mi"><span>Source</span>${srcBadge(m)}</div><div class="mi"><span>Device</span>${esc(m.device?.label||"—")}</div><div class="mi"><span>Registered</span>${fmtDate(m.createdAt)} · ${relTime(m.createdAt)}</div><div class="mi"><span>Card</span>${m.cardIssued?`Issued ✓ (${m.cardReplaces||0} replacements)`:"Not issued"}</div></div></div>
+    <div class="dsec"><h4>Membership status</h4><div class="status-actions"><button class="btn sm" data-action="drawer-status" data-s="Approved">✅ Approve</button><button class="btn warn sm" data-action="drawer-status" data-s="Suspended">⛔ Suspend</button><button class="btn danger sm" data-action="drawer-status" data-s="Deactivated">🚫 Deactivate</button></div>
+    <div class="ctl-row" style="margin-top:12px;background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:10px 12px"><span style="font-size:13.5px">${m.verified?"✅ ID verified":"⏳ ID not verified yet"}</span><label class="switch"><input type="checkbox" ${m.verified?"checked":""} data-action="drawer-verify"/><i></i></label></div></div>`:""}
+    <div class="dsec"><h4>${isNew?"Member details":"Profile"}</h4>
+      <form id="drawerForm" novalidate data-mode="${isNew?"new":"edit"}">
+        <div class="frow"><div class="field" data-f="name"><label>Name *</label><input name="name" value="${esc(v.name)}"/><small class="err"></small></div><div class="field" data-f="surname"><label>Surname *</label><input name="surname" value="${esc(v.surname)}"/><small class="err"></small></div></div>
+        <div class="frow"><div class="field" data-f="dob"><label>Date of birth *</label><input name="dob" type="date" value="${esc(v.dob)}"/><small class="err"></small></div><div class="field" data-f="idNumber"><label>ID number *</label><input name="idNumber" maxlength="13" inputmode="numeric" value="${esc(v.idNumber)}"/><small class="err"></small></div></div>
+        <div class="frow"><div class="field" data-f="cellphone"><label>Cellphone *</label><input name="cellphone" inputmode="tel" value="${esc(v.cellphone)}"/><small class="err"></small></div><div class="field" data-f="email"><label>Email</label><input name="email" type="email" value="${esc(v.email||"")}"/><small class="err"></small></div></div>
+        <div class="field"><label>Staff notes</label><textarea name="notes" rows="2" placeholder="e.g. ID checked, proof of residence…">${esc(v.notes||"")}</textarea></div>
+        ${isNew?`<div class="frow"><div class="field"><label>Source</label><select name="source"><option value="in-store">📄 Paper form (in-store)</option><option value="admin">⌨ Staff capture</option></select></div><div class="field"><label>&nbsp;</label><label class="check" style="margin-top:8px"><input type="checkbox" name="approve" checked/><span>Approve &amp; verify immediately</span></label></div></div>`:""}
+        <button class="btn block" type="submit">${isNew?"➕ Register member":"💾 Save changes"}</button>
+      </form></div>
+    ${!isNew?`<div class="dsec"><h4>Membership card</h4><div class="mini-card">${cardSVG(m,S.settings.cardDesign)}</div><div class="status-actions" style="margin-top:12px"><button class="btn sm" data-action="drawer-card-issue">${m.cardIssued?"💳 Re-issue card":"💳 Issue card"}</button><button class="btn warn sm" data-action="drawer-card-replace">🔄 Replace</button><button class="btn info sm" data-action="drawer-studio">🎨 Open in studio</button></div></div><div class="dsec"><button class="btn danger sm" data-action="drawer-delete">🗑 Delete member</button></div>`:""}`;
+  $("#drawerBack").classList.add("show");$("#drawer").classList.add("show");document.body.classList.add("locked");
+}
+function closeDrawer(){$("#drawerBack").classList.remove("show");$("#drawer").classList.remove("show");if(!$("#linkPanel").classList.contains("show"))document.body.classList.remove("locked");drawerId=null;drawerMode=null}
+function setStatus(m,s){m.status=s;if(s==="Approved")m.verified=true;m.updatedAt=now();logAct("status",`${m.name} ${m.surname} → ${s}`,m.id)}
+function deleteMembers(ids){
+  const removed=[];
+  ids.forEach(id=>{const i=S.members.findIndex(m=>m.id===id);if(i>-1){removed.push(S.members[i]);S.tombstones[id]=now();S.members.splice(i,1);selected.delete(id)}});
+  if(!removed.length)return;
+  logAct("delete",`${removed.length} member${removed.length>1?"s":""} deleted`);persist();closeDrawer();
+  showSnack(`🗑 ${removed.length} member${removed.length>1?"s":""} deleted`,{kind:"members",items:removed});
+}
+function showSnack(msg,stash){undoStash=stash;$("#snackMsg").innerHTML=msg;$("#snack").classList.add("show");clearTimeout(snackTimer);snackTimer=setTimeout(hideSnack,7000)}
+function hideSnack(){$("#snack").classList.remove("show");clearTimeout(snackTimer)}
+function doUndo(){
+  if(!undoStash)return;
+  if(undoStash.kind==="members"){undoStash.items.forEach(m=>{delete S.tombstones[m.id];m.updatedAt=now();S.members.push(m)});logAct("restore",`${undoStash.items.length} member${undoStash.items.length>1?"s":""} restored`)}
+  else if(undoStash.kind==="benefit"){undoStash.items.forEach(b=>{delete S.bTomb[b.id];b.updatedAt=now();S.benefits.push(b)});logAct("benefit","Benefit restored")}
+  undoStash=null;hideSnack();persist();toast("↩️ Restored");
+}
+
+function renderStudio(){
+  const d=S.settings.cardDesign;
+  $$("#studioControls [data-design]").forEach(el=>{const k=el.dataset.design;if(el.type==="checkbox")el.checked=!!d[k];else if(document.activeElement!==el)el.value=d[k]});
+  $("#o-hue").textContent=d.hue+"°";$("#o-radius").textContent=d.radius;$("#o-glow").textContent=d.glow+"%";$("#o-logoScale").textContent=d.logoScale+"%";
+  const list=[...S.members].sort((a,b)=>(a.name+a.surname).localeCompare(b.name+b.surname));
+  if(!studioSel||!S.members.find(m=>m.id===studioSel))studioSel=list[0]?.id||null;
+  const sig=list.map(m=>m.id+m.name+m.surname+m.cardIssued).join("|");
+  if(sig!==studioSig){studioSig=sig;$("#studioMember").innerHTML=list.map(m=>`<option value="${m.id}">${esc(m.name)} ${esc(m.surname)} — ${m.id}${m.cardIssued?" 💳":""}</option>`).join("")||`<option value="">No members yet</option>`}
+  $("#studioMember").value=studioSel||"";
+  renderStudioPreview();
+}
+function renderStudioPreview(){
+  const m=S.members.find(x=>x.id===studioSel)||{id:"GV-PREVIEW",name:"Gud",surname:"Member",status:"Approved",createdAt:now()};
+  $("#studioPreview").innerHTML=cardSVG(m,S.settings.cardDesign);
+  $("#studioMeta").innerHTML=`Previewing <b style="color:var(--lime)">${esc(m.id)}</b> · ${m.cardIssued?`card issued ✓ · ${m.cardReplaces||0} replacement(s)`:"card not issued yet"} · design syncs to every member's device`;
+}
+const saveDesign=debounce(()=>{S.settings.updatedAt=now();persist()},600);
+
+function renderBenefitsAdmin(){
+  $("#benList").innerHTML=S.benefits.map(b=>`<form class="ben-row ${b.active?"":"off"}" data-ben="${b.id}"><div class="field" style="margin:0"><label>Value</label><input name="value" value="${esc(b.value)}" maxlength="8"/></div><div class="field" style="margin:0"><label>Title</label><input name="title" value="${esc(b.title)}"/></div><div class="field" style="margin:0"><label>Description</label><input name="desc" value="${esc(b.desc)}"/></div><label class="switch" title="Visible on public site"><input type="checkbox" ${b.active?"checked":""} data-action="benefit-toggle" data-id="${b.id}"/><i></i></label><div style="display:flex;gap:6px"><button class="btn sm" type="submit">Save</button><button class="btn danger sm" type="button" data-action="benefit-del" data-id="${b.id}">🗑</button></div></form>`).join("")||`<p style="color:var(--muted)">No benefits yet — add one below.</p>`;
+  $("#termsInput").value=S.settings.terms;
+}
+function renderSettings(){
+  const st=syncState();
+  const head=`<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px"><h3 style="font-size:15px">🌐 Cross-device sync — <span style="color:${st==="live"?"var(--lime)":st==="off"?"var(--muted)":"var(--amber)"}">${st==="live"?"on":st==="off"?"off":st==="connecting"?"turning on…":"on · offline"}</span></h3><label class="switch" title="Toggle cross-device sync"><input type="checkbox" ${syncPref()?"checked":""} data-action="sync-toggle"/><i></i></label></div>`;
+  $("#syncBody").innerHTML=head+`<p style="color:var(--muted);font-size:13px;margin:0 0 12px">Members open your join link on <b>their own phones</b>, register, and appear in your console within seconds.</p><button class="btn info block" data-action="link-panel" style="margin-bottom:14px">🔗 Show my links, QR &amp; pairing code</button>`+linkSections();
+  $("#aboutBody").innerHTML=`<div class="kv"><span>App</span><b>Gud Vybes Members v2.2</b></div><div class="kv"><span>Sync</span><b>${st==="live"?"On · live":st==="connecting"?"On · connecting":st==="offline"?"On · offline":"Off"}</b></div><div class="kv"><span>Page served from</span><b>${HOSTED?"🌐 Web link (shareable)":"📁 Local file"}</b></div><div class="kv"><span>Members stored</span><b>${S.members.length}</b></div><div class="kv"><span>This device</span><b>${esc(deviceInfo().label)}</b></div><div class="kv"><span>Password</span><b>${S.settings.passHash===DEFAULT_HASH?"⚠ Default — please change":"Custom ✓"}</b></div>`;
+}
+
+function renderTab(t){
+  adminTab=t;
+  $$("#adminTabs .tabbtn").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
+  ["overview","members","studio","benefits","settings"].forEach(x=>$("#tab-"+x).style.display=x===t?"":"none");
+  if(t==="overview")renderOverview();
+  if(t==="members")renderRows();
+  if(t==="studio")renderStudio();
+  if(t==="benefits")renderBenefitsAdmin();
+  if(t==="settings")renderSettings();
+  observeReveals();
+}
+function renderCurrent(){
+  updatePills();
+  if(route==="admin"&&SESS())renderTab(adminTab);
+  else if(route!=="admin"){renderPublicDynamic();if(route==="status")renderMePanel()}
+  if($("#linkPanel").classList.contains("show"))renderLinkPanel();
+  if($("#drawer").classList.contains("show")&&drawerId&&!S.members.find(x=>x.id===drawerId))closeDrawer();
+}
+
+function exportCSV(list){
+  list=list||filteredMembers();
+  const rows=[["Membership #","Name","Surname","Date of birth","ID number","Cellphone","Email","Status","Verified","Card issued","Replacements","Source","Device","Registered"]];
+  list.forEach(m=>rows.push([m.id,m.name,m.surname,m.dob,m.idNumber,m.cellphone,m.email||"",m.status,m.verified?"Yes":"No",m.cardIssued?"Yes":"No",m.cardReplaces||0,m.source,m.device?.label||"",m.createdAt]));
+  const csv="\uFEFF"+rows.map(r=>r.map(c=>`"${String(c??"").replace(/"/g,'""')}"`).join(",")).join("\r\n");
+  download("gudvybes-members-"+new Date().toISOString().slice(0,10)+".csv",csv,"text/csv");toast("⬇ CSV exported ("+list.length+" members)");
+}
+function printMode(mode){
+  const area=$("#printArea");
+  if(mode==="app"){
+    area.innerHTML=`<div style="max-width:640px;margin:0 auto"><h1 style="margin:0">🌿 GUD VYBES — Membership Application</h1><p style="font-size:12px">Private members club · Adults 18+ · Please complete in block letters</p><hr>${["Name","Surname","Date of birth (YYYY-MM-DD)","ID number (13 digits)","Cellphone number","Email (optional)"].map(l=>`<p style="margin:26px 0 4px;font-size:13px"><b>${l}:</b></p><div style="border-bottom:1.5px solid #000;height:26px"></div>`).join("")}<p style="font-size:11.5px;margin-top:26px">I confirm I am 18 or older, the information above is true, and I accept the Gud Vybes membership programme terms. I consent to my details being stored for membership administration (POPIA).</p><p style="margin-top:34px;font-size:13px"><b>Signature:</b> ______________________ &nbsp;&nbsp; <b>Date:</b> ______________</p><div style="border:2px solid #000;padding:12px;margin-top:30px;font-size:12px"><b>OFFICE USE ONLY</b><br><br>Membership #: ______________ &nbsp; ID verified by: ______________ &nbsp; Date: __________<br><br>Status: ☐ Approved &nbsp; ☐ Pending &nbsp; Card issued: ☐ Yes</div></div>`;
+  }else if(mode==="report"){
+    const c=s=>S.members.filter(m=>m.status===s).length;
+    area.innerHTML=`<h1>🌿 GUD VYBES — Membership Report</h1><p style="font-size:12px">Generated ${new Date().toLocaleString("en-ZA")} · ${S.members.length} members total</p><table><tr><th>Approved</th><th>Pending</th><th>Suspended</th><th>Deactivated</th><th>Self sign-ups</th><th>Cards issued</th></tr><tr><td>${c("Approved")}</td><td>${c("Pending")}</td><td>${c("Suspended")}</td><td>${c("Deactivated")}</td><td>${S.members.filter(m=>m.source==="self").length}</td><td>${S.members.filter(m=>m.cardIssued).length}</td></tr></table><br><table><tr><th>Member #</th><th>Name</th><th>Cellphone</th><th>Status</th><th>Verified</th><th>Source</th><th>Registered</th></tr>${[...S.members].sort((a,b)=>(b.createdAt||"").localeCompare(a.createdAt||"")).map(m=>`<tr><td>${esc(m.id)}</td><td>${esc(m.name)} ${esc(m.surname)}</td><td>${esc(m.cellphone)}</td><td>${m.status}</td><td>${m.verified?"Yes":"No"}</td><td>${m.source}</td><td>${fmtDate(m.createdAt)}</td></tr>`).join("")}</table>`;
+  }else if(mode==="poster"){
+    const link=joinLink();
+    area.innerHTML=`<div style="text-align:center;max-width:520px;margin:0 auto;padding-top:30px"><h1 style="font-size:42px;margin:0">🌿 GUD VYBES</h1><p style="font-size:18px;margin:6px 0 24px">Good people. Gud Vybes.</p><h2 style="font-size:26px">SCAN TO JOIN THE CLUB</h2><p style="font-size:14px">Register on your own phone in under a minute.<br>Get your membership number instantly · 18+ with valid SA ID.</p><div style="margin:22px auto;width:280px;height:280px;border:3px solid #000;border-radius:16px;display:flex;align-items:center;justify-content:center"><img id="posterQR" src="https://api.qrserver.com/v1/create-qr-code/?size=260x260&data=${encodeURIComponent(link)}" style="width:260px;height:260px" alt="QR"/></div><p style="font-size:11px;word-break:break-all">${esc(link)}</p><p style="font-size:13px;margin-top:20px"><b>Member benefits:</b> ${S.benefits.filter(b=>b.active).map(b=>esc(b.value+" "+b.title)).join(" · ")}</p><p style="font-size:11px;margin-top:24px">Adults-only private members club (18+). Benefits subject to approved programme terms. Enjoy responsibly.</p></div>`;
+  }
+  document.body.classList.add("printing");
+  const go=()=>window.print();
+  if(mode==="poster"){const img=$("#posterQR");if(img&&!img.complete){let done=false;const fin=()=>{if(!done){done=true;go()}};img.onload=fin;img.onerror=()=>{img.style.display="none";fin()};setTimeout(fin,2500)}else go()}else go();
+}
+window.addEventListener("afterprint",()=>{document.body.classList.remove("printing");$("#printArea").innerHTML=""});
+
+let leafPath=null;try{leafPath=new Path2D(LEAFLET)}catch(e){}
+function heroParticles(){
+  const cv=$("#heroCanvas");if(!cv||!leafPath||reducedMotion)return;
+  const ctx=cv.getContext("2d");let W,H,parts=[];
+  const size=()=>{const r=cv.parentElement.getBoundingClientRect();W=cv.width=r.width*devicePixelRatio;H=cv.height=r.height*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)};
+  size();addEventListener("resize",debounce(size,200));
+  const mk=()=>({x:Math.random()*(W/devicePixelRatio),y:-60-Math.random()*H,s:.35+Math.random()*.6,vy:.25+Math.random()*.5,sway:Math.random()*2*Math.PI,rot:Math.random()*2*Math.PI,vr:(Math.random()-.5)*.01,col:Math.random()>.5?"#2fbf5f":"#a3e635",a:.06+Math.random()*.1});
+  for(let i=0;i<12;i++){const p=mk();p.y=Math.random()*(H/devicePixelRatio);parts.push(p)}
+  const tick=()=>{requestAnimationFrame(tick);if(document.hidden)return;const w=W/devicePixelRatio,h=H/devicePixelRatio;ctx.clearRect(0,0,w,h);parts.forEach(p=>{p.y+=p.vy;p.sway+=.008;p.x+=Math.sin(p.sway)*.4;p.rot+=p.vr;if(p.y>h+80){Object.assign(p,mk());p.y=-70}ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.scale(p.s,p.s);ctx.globalAlpha=p.a;ctx.fillStyle=p.col;ctx.fill(leafPath);ctx.restore()})};
+  tick();
+}
+function burst(x,y){
+  const cv=$("#burst");if(!cv||!leafPath||reducedMotion)return;
+  const ctx=cv.getContext("2d");cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+  const cols=["#2fbf5f","#a3e635","#2dd4bf","#ffd166","#f26bd8"];
+  const parts=Array.from({length:26},()=>({x,y,vx:(Math.random()-.5)*9,vy:-3-Math.random()*7,rot:Math.random()*6,vr:(Math.random()-.5)*.3,s:.3+Math.random()*.5,col:cols[Math.floor(Math.random()*cols.length)],life:1}));
+  let frames=0;
+  const tick=()=>{ctx.clearRect(0,0,innerWidth,innerHeight);let alive=false;parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.28;p.rot+=p.vr;p.life-=.016;if(p.life>0){alive=true;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.scale(p.s,p.s);ctx.globalAlpha=Math.max(0,p.life);ctx.fillStyle=p.col;ctx.fill(leafPath);ctx.restore()}});if(alive&&++frames<130)requestAnimationFrame(tick);else ctx.clearRect(0,0,innerWidth,innerHeight)};
+  tick();
+}
+let revealIO=null;
+function observeReveals(){
+  if(!("IntersectionObserver"in window)){$$(".reveal").forEach(el=>el.classList.add("in"));return}
+  if(!revealIO)revealIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");revealIO.unobserve(e.target)}}),{threshold:.12});
+  $$(".reveal:not(.in)").forEach(el=>revealIO.observe(el));
+}
+function watchSections(){
+  if(!("IntersectionObserver"in window))return;
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&route!=="admin"){const sec=e.target.dataset.section;$$("#navLinks a").forEach(a=>a.classList.toggle("active",a.dataset.sec===sec))}})},{rootMargin:"-40% 0px -55% 0px"});
+  $$("[data-section]").forEach(s=>io.observe(s));
+}
+function bindMotion(){
+  const stage=$("#heroStage"),tilt=$("#heroTilt"),par=$("#heroPar");
+  if(stage&&tilt&&!reducedMotion){
+    stage.addEventListener("mousemove",e=>{const r=stage.getBoundingClientRect();const dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;tilt.style.transform=`rotateY(${dx*10}deg) rotateX(${-dy*8}deg)`});
+    stage.addEventListener("mouseleave",()=>tilt.style.transform="");
+    let ticking=false;
+    addEventListener("scroll",()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{if(par)par.style.transform=`translateY(${Math.min(60,scrollY*.07)}px)`;ticking=false})},{passive:true});
+  }
+}
+
+const ACTIONS={
+  "burger":()=>$("#navLinks")?.classList.toggle("open"),
+  "logout":()=>{SS.del("gv_sess");toast("Signed out");nav("home")},
+  "login-eye":el=>{const i=$("#loginPass");i.type=i.type==="password"?"text":"password";el.textContent=i.type==="password"?"👁":"🙈"},
+  "tab":el=>nav("admin",el.dataset.tab),
+  "goto":el=>nav("admin",el.dataset.to),
+  "pill":()=>{if(SESS())nav("admin","settings");else openLinkPanel()},
+  "link-panel":(el,e)=>{e.preventDefault();openLinkPanel()},
+  "link-close":()=>closeLinkPanel(),
+  "open-join":()=>window.open(joinLink(),"_blank","noopener"),
+  "sync-on":()=>{LS.set(PREF_KEY,true);ensureSync();toast("🌐 Turning cross-device sync on…","info")},
+  "sync-toggle":el=>{
+    if(el.checked){LS.set(PREF_KEY,true);ensureSync();toast("🌐 Cross-device sync on","ok")}
+    else{if(!confirm("Turn off cross-device sync on this device? Your club store is kept; other devices keep syncing.")){el.checked=true;return}
+      LS.set(PREF_KEY,false);clearTimeout(pollTimer);clearTimeout(provTimer);renderCurrent();renderNav();toast("⏸ Sync off on this device","warn")}
+  },
+  "sync-connect":el=>{
+    const input=el.closest("[data-connect]")?.querySelector(".connectInput");
+    const raw=(input?.value||"").trim();
+    if(!raw){toast("Paste your club link or pairing code first","warn");input?.focus();return}
+    let c=raw;const m=raw.match(/[?&]c=([^&\s]+)/);if(m)c=m[1];
+    const parts=c.split(".");
+    if(parts.length<2||!PROVIDERS[parts[1]]){toast("⚠ That doesn't look like a Gud Vybes club link or code","err");return}
+    CFG={id:parts[0],p:parts[1],key:parts[2]||null,enc:!!parts[2]};KEY=null;LS.set(CFG_KEY,CFG);LS.set(PREF_KEY,true);
+    connectDraft="";online=true;toast("🔗 Linking this device to your club…","info");
+    pull().then(()=>{queuePush();schedulePoll();renderCurrent();renderNav();toast("✓ Device linked — registrations now flow to your console","ok")});
+  },
+  "sync-now":()=>syncNow(),
+  "copy-join":()=>{if(!hasCfg()){toast("Your link is still being created — try again in a moment.","warn");return}copyText(joinLink(),"Join link")},
+  "copy-admin":()=>{if(!hasCfg()){toast("Your link is still being created — try again in a moment.","warn");return}copyText(adminLink(),"Admin link")},
+  "copy-code":()=>{if(!hasCfg()){toast("Your code is still being created — try again in a moment.","warn");return}copyText(clubCode(),"Pairing code")},
+  "print-poster":()=>{if(!hasCfg()){toast("Sync is still turning on — the QR will be ready in a moment.","warn");return}printMode("poster")},
+  "print-report":()=>printMode("report"),
+  "print-app":()=>printMode("app"),
+  "export-csv":()=>exportCSV(),
+  "export-json":()=>{download("gudvybes-backup-"+new Date().toISOString().slice(0,10)+".json",JSON.stringify(S,null,2),"application/json");toast("⬇ Backup downloaded")},
+  "import-json":()=>$("#importFile").click(),
+  "reseed":()=>{if(!confirm("Reload demo data? This replaces all current members (password, card design and terms are kept)."))return;const keep=clone(S.settings);S=seed();S.settings={...S.settings,...keep,updatedAt:now()};logAct("sync","Demo data reloaded");persist();toast("♻ Demo data reloaded")},
+  "wipe":()=>{if(!confirm("Remove ALL members? You can undo for a few seconds; the removal syncs to all devices."))return;deleteMembers(S.members.map(m=>m.id))},
+  "chip":el=>{F.status=el.dataset.status;renderRows()},
+  "toggle":el=>{F[el.dataset.t]=!F[el.dataset.t];renderRows()},
+  "clear-filters":()=>{F={q:"",status:"",verifiedOnly:false,selfOnly:false,needsCard:false,sort:"new"};$("#mSearch").value="";$("#mSort").value="new";renderRows()},
+  "view-apply":el=>{const v=getViews()[+el.dataset.i];if(v)applyView(v)},
+  "view-del":(el,e)=>{e.stopPropagation();const vs=getViews();vs.splice(+el.dataset.i,1);LS.set(VIEWS_KEY,vs);renderViews()},
+  "view-save-open":()=>{viewPop.open=true;renderViews();$("#viewName")?.focus()},
+  "view-save-cancel":()=>{viewPop={open:false,name:""};renderViews()},
+  "view-save":()=>{const n=viewPop.name.trim();if(!n){toast("Give the view a name","warn");return}const vs=getViews();vs.push({name:n,f:clone(F)});LS.set(VIEWS_KEY,vs);viewPop={open:false,name:""};renderViews();toast("💾 View saved")},
+  "member-open":(el,e)=>{if(e.target.closest("input,button,.movebtns"))return;openDrawer(el.dataset.id)},
+  "member-new":()=>openDrawer(null,"new"),
+  "row-check":(el,e)=>{e.stopPropagation();el.checked?selected.add(el.dataset.id):selected.delete(el.dataset.id);renderRows()},
+  "check-all":el=>{filteredMembers().forEach(m=>el.checked?selected.add(m.id):selected.delete(m.id));renderRows()},
+  "bulk-approve":()=>bulkApply(m=>setStatus(m,"Approved"),"approved"),
+  "bulk-suspend":()=>bulkApply(m=>{m.status="Suspended"},"suspended"),
+  "bulk-deactivate":()=>bulkApply(m=>{m.status="Deactivated"},"deactivated"),
+  "bulk-verify":()=>bulkApply(m=>{m.verified=true},"verified"),
+  "bulk-card":()=>bulkApply(m=>{m.cardIssued=true},"issued cards"),
+  "bulk-export":()=>exportCSV(S.members.filter(m=>selected.has(m.id))),
+  "bulk-delete":()=>{if(confirm(`Delete ${selected.size} member(s)? You can undo for a few seconds.`))deleteMembers([...selected])},
+  "bulk-clear":()=>{selected.clear();renderRows()},
+  "move-up":(el,e)=>{e.stopPropagation();moveMember(el.dataset.id,-1)},
+  "move-down":(el,e)=>{e.stopPropagation();moveMember(el.dataset.id,1)},
+  "drawer-close":()=>closeDrawer(),
+  "drawer-status":el=>{const m=S.members.find(x=>x.id===drawerId);if(!m)return;setStatus(m,el.dataset.s);persist();openDrawer(m.id);toast(`${esc(m.name)} → <b>${el.dataset.s}</b>`)},
+  "drawer-verify":el=>{const m=S.members.find(x=>x.id===drawerId);if(!m)return;m.verified=el.checked;m.updatedAt=now();logAct("verify",`${m.name} ${m.surname} ${m.verified?"verified":"unverified"}`,m.id);persist();openDrawer(m.id)},
+  "drawer-card-issue":()=>{const m=S.members.find(x=>x.id===drawerId);if(!m)return;m.cardIssued=true;m.updatedAt=now();logAct("card",`Card issued to ${m.name} ${m.surname}`,m.id);persist();openDrawer(m.id);toast("💳 Card issued");burst(innerWidth-240,200)},
+  "drawer-card-replace":()=>{const m=S.members.find(x=>x.id===drawerId);if(!m)return;if(m.status==="Deactivated"){toast("⛔ Can't replace a deactivated member's card","err");return}m.cardIssued=true;m.cardReplaces=(m.cardReplaces||0)+1;m.updatedAt=now();logAct("card",`Replacement card #${m.cardReplaces} for ${m.name} ${m.surname}`,m.id);persist();openDrawer(m.id);toast("🔄 Replacement card issued")},
+  "drawer-studio":()=>{studioSel=drawerId;closeDrawer();nav("admin","studio")},
+  "drawer-delete":()=>{if(confirm("Delete this member? You can undo for a few seconds."))deleteMembers([drawerId])},
+  "studio-issue":()=>{const m=S.members.find(x=>x.id===studioSel);if(!m){toast("Register a member first","warn");return}m.cardIssued=true;m.updatedAt=now();logAct("card",`Card issued to ${m.name} ${m.surname}`,m.id);persist();renderStudio();toast(`💳 Card issued to <b>${esc(m.name)}</b>`);burst(innerWidth/2,innerHeight/2)},
+  "studio-replace":()=>{const m=S.members.find(x=>x.id===studioSel);if(!m)return;if(m.status==="Deactivated"){toast("⛔ Can't replace a deactivated member's card","err");return}m.cardIssued=true;m.cardReplaces=(m.cardReplaces||0)+1;m.updatedAt=now();logAct("card",`Replacement card #${m.cardReplaces} for ${m.name} ${m.surname}`,m.id);persist();renderStudio();toast("🔄 Replacement issued")},
+  "studio-export":()=>{const m=S.members.find(x=>x.id===studioSel)||{id:"GV-PREVIEW",name:"Gud",surname:"Member",status:"Approved",createdAt:now()};exportCardPNG(m,S.settings.cardDesign);toast("⬇ Card PNG downloading")},
+  "studio-random":()=>{const d=S.settings.cardDesign;d.hue=Math.floor(Math.random()*360);d.finish=["aurora","metallic","matte","midnight"][Math.floor(Math.random()*4)];d.radius=8+Math.floor(Math.random()*20);d.glow=20+Math.floor(Math.random()*80);d.logoScale=80+Math.floor(Math.random()*55);d.pattern=Math.random()>.3;d.grain=Math.random()>.4;d.barcode=Math.random()>.2;renderStudio();saveDesign();toast("🎲 New look — saved club-wide")},
+  "studio-reset":()=>{S.settings.cardDesign=clone(DEFAULT_DESIGN);renderStudio();saveDesign();toast("↺ Design reset")},
+  "benefit-add":()=>{S.benefits.push({id:"b"+Date.now(),icon:"gift",value:"10%",title:"New benefit",desc:"Describe this benefit…",active:false,updatedAt:now()});persist();renderBenefitsAdmin();toast("➕ Benefit added — edit and switch it on")},
+  "benefit-toggle":el=>{const b=S.benefits.find(x=>x.id===el.dataset.id);if(!b)return;b.active=el.checked;b.updatedAt=now();logAct("benefit",`Benefit “${b.title}” ${b.active?"published":"hidden"}`);persist();renderBenefitsAdmin()},
+  "benefit-del":el=>{const b=S.benefits.find(x=>x.id===el.dataset.id);if(!b)return;S.bTomb[b.id]=now();S.benefits=S.benefits.filter(x=>x.id!==b.id);logAct("benefit",`Benefit “${b.title}” removed`);persist();renderBenefitsAdmin();showSnack(`🗑 Benefit “${esc(b.title)}” removed`,{kind:"benefit",items:[b]})},
+  "undo":()=>doUndo(),
+  "snack-close":()=>{undoStash=null;hideSnack()},
+  "copy-num":()=>copyText($("#successNum").textContent,"Membership number"),
+  "join-another":()=>{$("#joinSuccess").style.display="none";$("#joinForm").style.display="";$("#joinForm").reset()},
+  "me-refresh":async()=>{await pull();renderMePanel();toast(online?"✓ Status refreshed":"⚠ Offline — showing saved status",online?"ok":"warn")},
+  "me-clear":()=>{LS.del(ME_KEY);$("#mePanel").innerHTML="";$("#statusResult").innerHTML="";toast("Forgot this device's membership")}
+};
+document.addEventListener("click",e=>{
+  const el=e.target.closest("[data-action]");if(!el)return;
+  if(el.tagName==="INPUT"&&el.type==="checkbox"&&el.dataset.action!=="row-check"&&el.dataset.action!=="check-all")return;
+  const fn=ACTIONS[el.dataset.action];if(fn)fn(el,e);
+});
+document.addEventListener("change",e=>{
+  const el=e.target;
+  if(el.id==="mSort"){F.sort=el.value;renderRows();return}
+  if(el.id==="studioMember"){studioSel=el.value;renderStudioPreview();return}
+  if(el.matches('input[type="checkbox"][data-action]')&&el.dataset.action!=="row-check"&&el.dataset.action!=="check-all"){const fn=ACTIONS[el.dataset.action];if(fn)fn(el,e)}
+});
+document.addEventListener("input",e=>{
+  const el=e.target;
+  if(el.id==="mSearch"){F.q=el.value;renderRowsDebounced();return}
+  if(el.id==="viewName"){viewPop.name=el.value;return}
+  if(el.classList.contains("connectInput")){connectDraft=el.value;return}
+  if(el.dataset.design){const k=el.dataset.design,d=S.settings.cardDesign;d[k]=el.type==="checkbox"?el.checked:(el.type==="range"?+el.value:el.value);const o=$("#o-"+k);if(o)o.textContent=d[k]+(k==="hue"?"°":(k==="glow"||k==="logoScale")?"%":"");renderStudioPreview();saveDesign()}
+});
+const renderRowsDebounced=debounce(renderRows,120);
+
+document.addEventListener("submit",async e=>{
+  const f=e.target;e.preventDefault();
+  if(f.id==="joinForm"){
+    clearErrs(f);
+    const v={name:f.name.value,surname:f.surname.value,dob:f.dob.value,idNumber:f.idNumber.value,cellphone:f.cellphone.value,email:f.email.value,consent:f.consent.checked};
+    const{errs,cell,id}=validateMember(v,{consent:true});
+    const dup=S.members.find(m=>m.idNumber===id);
+    if(dup){
+      if(dup.cellphone===cell){LS.set(ME_KEY,{id:dup.id,cell});toast(`ℹ️ Already registered — welcome back, <b>${esc(dup.name)}</b>! Your number is <b>${dup.id}</b>.`,"info",6500);nav("status");return}
+      errs.idNumber="This ID is already registered. If it's yours, use “Check my status” with your cellphone number.";
+    }
+    if(Object.keys(errs).length){Object.entries(errs).forEach(([k,m])=>setErr(f,k,m));f.querySelector(".field.bad input")?.focus();return}
+    const m={id:uid(),name:v.name.trim(),surname:v.surname.trim(),dob:v.dob,idNumber:id,cellphone:cell,email:v.email.trim(),status:"Pending",verified:false,cardIssued:false,cardReplaces:0,createdAt:now(),updatedAt:now(),source:"self",device:deviceInfo(),order:Math.max(0,...S.members.map(x=>x.order||0))+1,notes:""};
+    S.members.push(m);logAct("register",`${m.name} ${m.surname} self-registered from their ${m.device.type==="mobile"?"phone":m.device.type}`,m.id);
+    LS.set(ME_KEY,{id:m.id,cell});persist();
+    f.style.display="none";$("#joinSuccess").style.display="";
+    $("#successNum").textContent=m.id;$("#successTimeline").innerHTML=statusTimeline(m);$("#successCard").innerHTML=cardSVG(m,S.settings.cardDesign);
+    const r=$("#joinBtn").getBoundingClientRect();burst(r.left+r.width/2,r.top);
+    toast("🌿 Registration received! Staff will verify your ID in-store.","ok",5000);return;
+  }
+  if(f.id==="statusForm"){
+    clearErrs(f);
+    const mid=f.mid.value.trim().toUpperCase(),cell=normCell(f.mcell.value);let bad=false;
+    if(!/^GV-[A-Z0-9]+$/.test(mid)){setErr(f,"mid","Enter your membership number, e.g. GV-100001.");bad=true}
+    if(!validCell(cell)){setErr(f,"mcell","Enter the cellphone number you registered with.");bad=true}
+    if(bad)return;
+    if(syncActive())await pull();
+    const m=S.members.find(x=>x.id.toUpperCase()===mid&&x.cellphone===cell);
+    if(!m){$("#statusResult").innerHTML=`<div class="card" style="border-color:rgba(255,93,93,.4);text-align:center"><b style="color:var(--red)">No match found</b><p style="color:var(--muted);font-size:13px;margin:8px 0 0">Check your membership number and cellphone number. If you registered on paper, staff may still be capturing your form.</p></div>`;return}
+    LS.set(ME_KEY,{id:m.id,cell});showStatusResult(m);renderMePanel();return;
+  }
+  if(f.id==="loginForm"){
+    clearErrs(f);
+    if(!(await tryLogin(f.user.value.trim(),f.pass.value))){setErr(f,"pass","Wrong username or password.");return}
+    SS.set("gv_sess","1");f.reset();toast("🌿 Welcome back, admin");nav("admin","overview");renderRoute();return;
+  }
+  if(f.id==="passForm"){
+    clearErrs(f);
+    if((await hashPass(f.cur.value))!==S.settings.passHash){setErr(f,"cur","Current password is wrong.");return}
+    if(f.np.value.length<8){setErr(f,"np","Use at least 8 characters.");return}
+    if(f.np.value!==f.np2.value){setErr(f,"np2","Passwords don't match.");return}
+    S.settings.passHash=await hashPass(f.np.value);S.settings.updatedAt=now();logAct("sync","Admin password changed");persist();f.reset();renderSettings();toast("🔐 Password updated on all synced devices");return;
+  }
+  if(f.id==="drawerForm"){
+    clearErrs(f);
+    const v={name:f.name.value,surname:f.surname.value,dob:f.dob.value,idNumber:f.idNumber.value,cellphone:f.cellphone.value,email:f.email.value};
+    const{errs,cell,id}=validateMember(v);
+    const isNew=f.dataset.mode==="new";
+    if(S.members.find(m=>m.idNumber===id&&m.id!==drawerId))errs.idNumber="That ID is already registered.";
+    if(Object.keys(errs).length){Object.entries(errs).forEach(([k,m])=>setErr(f,k,m));return}
+    if(isNew){
+      const approve=f.approve.checked;
+      const m={id:uid(),name:v.name.trim(),surname:v.surname.trim(),dob:v.dob,idNumber:id,cellphone:cell,email:v.email.trim(),status:approve?"Approved":"Pending",verified:approve,cardIssued:false,cardReplaces:0,createdAt:now(),updatedAt:now(),source:f.source.value,device:{type:"desktop",label:f.source.value==="in-store"?"Counter capture":"Console"},order:Math.max(0,...S.members.map(x=>x.order||0))+1,notes:f.notes.value.trim()};
+      S.members.push(m);logAct("register",`${m.name} ${m.surname} registered by staff (${m.source==="in-store"?"paper form":"console"})`,m.id);
+      persist();closeDrawer();toast(`➕ Registered <b>${esc(m.name)}</b> — ${m.id}`);
+      if(approve){studioSel=m.id;nav("admin","studio")}
+    }else{
+      const m=S.members.find(x=>x.id===drawerId);if(!m)return;
+      Object.assign(m,{name:v.name.trim(),surname:v.surname.trim(),dob:v.dob,idNumber:id,cellphone:cell,email:v.email.trim(),notes:f.notes.value.trim(),updatedAt:now()});
+      logAct("edit",`${m.name} ${m.surname}'s profile updated`,m.id);persist();openDrawer(m.id);toast("💾 Profile saved");
+    }
+    return;
+  }
+  if(f.id==="termsForm"){S.settings.terms=$("#termsInput").value.trim()||DEFAULT_TERMS;S.settings.updatedAt=now();logAct("benefit","Programme terms updated");persist();toast("📜 Terms published everywhere");return}
+  if(f.classList.contains("ben-row")){
+    const b=S.benefits.find(x=>x.id===f.dataset.ben);if(!b)return;
+    if(!f.title.value.trim()||!f.value.value.trim()){toast("Benefit needs a value and a title","warn");return}
+    Object.assign(b,{value:f.value.value.trim(),title:f.title.value.trim(),desc:f.desc.value.trim(),updatedAt:now()});
+    logAct("benefit",`Benefit “${b.title}” updated`);persist();renderBenefitsAdmin();toast("🎁 Benefit published");return;
+  }
+});
+$("#importFile").addEventListener("change",e=>{
+  const file=e.target.files[0];if(!file)return;
+  const rd=new FileReader();
+  rd.onload=()=>{try{
+    const data=JSON.parse(rd.result);
+    if(!data||!Array.isArray(data.members))throw new Error("bad");
+    if(!confirm(`Restore backup with ${data.members.length} members? This replaces current data on all synced devices.`))return;
+    data.tombstones=data.tombstones||{};data.bTomb=data.bTomb||{};data.activity=data.activity||[];
+    data.settings=data.settings||clone(S.settings);data.meta=data.meta||{createdAt:now(),updatedAt:now()};
+    if(!data.settings.passHash)data.settings.passHash=S.settings.passHash;
+    S=data;logAct("sync","Backup restored");persist();toast("⬆ Backup restored");
+  }catch(err){toast("⚠ That file isn't a valid Gud Vybes backup","err")}};
+  rd.readAsText(file);e.target.value="";
+});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){
+    if($("#linkPanel").classList.contains("show"))closeLinkPanel();
+    else if($("#drawer").classList.contains("show"))closeDrawer();
+    $("#navLinks")?.classList.remove("open");
+  }
+});
+
+let dragId=null;
+document.addEventListener("dragstart",e=>{const row=e.target.closest?.(".mrow.data[draggable]");if(!row)return;dragId=row.dataset.id;row.classList.add("dragging");e.dataTransfer.setData("text/plain",dragId);e.dataTransfer.effectAllowed="move"});
+document.addEventListener("dragend",()=>{$$(".mrow.dragging,.mrow.drop-target").forEach(r=>r.classList.remove("dragging","drop-target"));dragId=null});
+document.addEventListener("dragover",e=>{const row=e.target.closest?.(".mrow.data[draggable]");if(!row||!dragId||row.dataset.id===dragId)return;e.preventDefault();$$(".mrow.drop-target").forEach(r=>r.classList.remove("drop-target"));row.classList.add("drop-target")});
+document.addEventListener("drop",e=>{const row=e.target.closest?.(".mrow.data[draggable]");if(!row||!dragId)return;e.preventDefault();reorderMembers(dragId,row.dataset.id)});
+function reorderMembers(fromId,toId){
+  const ordered=[...S.members].sort((a,b)=>(a.order??0)-(b.order??0));
+  const fi=ordered.findIndex(m=>m.id===fromId),ti=ordered.findIndex(m=>m.id===toId);
+  if(fi<0||ti<0||fi===ti)return;
+  const[m]=ordered.splice(fi,1);ordered.splice(ti,0,m);
+  ordered.forEach((m,i)=>{if(m.order!==i){m.order=i;m.updatedAt=now()}});
+  touch();saveLocal();renderRows();queuePush();
+}
+function moveMember(id,dir){const list=filteredMembers(),i=list.findIndex(m=>m.id===id),j=i+dir;if(i<0||j<0||j>=list.length)return;reorderMembers(id,list[j].id)}
+
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){if(syncActive()){pull();schedulePoll()}else if(syncPref()&&!hasCfg())ensureSync()}});
+addEventListener("focus",()=>{if(syncActive())pull()});
+addEventListener("online",()=>{if(syncActive()){pull();queuePush()}else if(syncPref()&&!hasCfg())ensureSync()});
+
+(async function init(){
+  parseHash();
+  DEFAULT_HASH=await hashPass("gudvybes2026");
+  S=LS.get(DB_KEY);
+  if(!S||!Array.isArray(S.members)){S=seed();S.settings.passHash=DEFAULT_HASH;saveLocal()}
+  if(!S.settings.passHash){S.settings.passHash=DEFAULT_HASH;saveLocal()}
+  S.tombstones=S.tombstones||{};S.bTomb=S.bTomb||{};
+  if(syncActive()){await pull();schedulePoll();if(justLinked){queuePush();toast("🌿 Linked to Gud Vybes — registrations on this device go straight to the club.","info",4500)}}
+  renderRoute();
+  watchSections();bindMotion();heroParticles();observeReveals();
+  ensureSync();
+})();
+</script>
+</body>
+</html>
